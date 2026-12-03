@@ -10,6 +10,15 @@ const basePath =
       ? "/ikesia"
       : "";
 
+const turbopackConfig: NextConfig["turbopack"] = {
+  rules: {
+    "*.css": {
+      loaders: ["@tailwindcss/turbopack"],
+      as: "*.css",
+    },
+  },
+};
+
 const nextConfig: NextConfig = isStaticExport
   ? {
       output: "export",
@@ -21,6 +30,7 @@ const nextConfig: NextConfig = isStaticExport
       env: {
         NEXT_PUBLIC_BASE_PATH: basePath,
       },
+      turbopack: turbopackConfig,
     }
   : {
       cacheComponents: true,
@@ -28,14 +38,7 @@ const nextConfig: NextConfig = isStaticExport
       env: {
         NEXT_PUBLIC_BASE_PATH: "",
       },
-      turbopack: {
-        rules: {
-          "*.css": {
-            loaders: ["@tailwindcss/turbopack"],
-            as: "*.css",
-          },
-        },
-      },
+      turbopack: turbopackConfig,
     };
 
 export default nextConfig;
