@@ -1,17 +1,35 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+const exportTarget = process.env.EXPORT_TARGET;
+const isStaticExport = exportTarget === "preview" || exportTarget === "root";
+const basePath = exportTarget === "preview" ? "/preview" : "";
+
+const nextConfig: NextConfig = isStaticExport
+  ? {
+      output: "export",
+      basePath: basePath || undefined,
+      trailingSlash: true,
+      images: {
+        unoptimized: true,
       },
-    },
-  },
-};
+      env: {
+        NEXT_PUBLIC_BASE_PATH: basePath,
+      },
+    }
+  : {
+      cacheComponents: true,
+      partialPrefetching: true,
+      env: {
+        NEXT_PUBLIC_BASE_PATH: "",
+      },
+      turbopack: {
+        rules: {
+          "*.css": {
+            loaders: ["@tailwindcss/turbopack"],
+            as: "*.css",
+          },
+        },
+      },
+    };
 
 export default nextConfig;
