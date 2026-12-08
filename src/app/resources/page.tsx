@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon, FactoryIcon, FlaskIcon, ShieldIcon } from "@/components/Icons";
+import { ArrowRightIcon, FlaskIcon, ShieldIcon } from "@/components/Icons";
 import { SITE_CONFIG } from "@/data/siteData";
 
 export const metadata: Metadata = {
-  title: "Resources — Insights, BBC Instruments & Careers",
+  title: "Resources — Insights, Qualification & Careers",
   description:
-    "Explore Ikesia Biologics technical capabilities, Bangalore Bio-Innovation Centre (BBC) instruments brochure, regulatory qualification support, and careers.",
+    "Explore Ikesia Biologics technical capabilities, regulatory qualification support, and careers.",
 };
 
 const TECHNICAL_NOTES = [
@@ -43,43 +43,13 @@ export default function ResourcesPage() {
             Scientific Resources
           </span>
           <h1 className="text-4xl sm:text-5xl font-bold">
-            Technical Platforms, <span className="text-[#1CD276]">BBC Instruments</span> &amp;
+            Technical Platforms, <span className="text-[#1CD276]">Qualification</span> &amp;
             Careers
           </h1>
           <p className="text-base text-emerald-50/90 font-light">
-            Analytical depth, facility instrument brochures, regulatory qualification workflows, and
-            scientific career opportunities in Bangalore&apos;s biotech ecosystem.
+            Analytical depth, regulatory qualification workflows, and scientific career
+            opportunities in Bangalore&apos;s biotech ecosystem.
           </p>
-        </div>
-      </section>
-
-      <section
-        id="instruments"
-        className="py-14 bg-[#F6F8F7] border-b border-slate-200/80 scroll-mt-24"
-      >
-        <div className="container-boxed rounded-2xl bg-white border border-slate-200 p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
-          <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#00A862]">
-              <FactoryIcon className="w-4 h-4" />
-              Laboratory Instrumentation
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#111916]">
-              Bangalore Bio-Innovation Centre (BBC) Instruments Brochure
-            </h2>
-            <p className="text-sm text-[#5A6560] leading-relaxed">
-              Access the complete instrumentation directory available across our Bangalore
-              Bio-Innovation Centre (BBC) lab space and analytical suites.
-            </p>
-          </div>
-          <a
-            href={SITE_CONFIG.instrumentsPdfPath}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00A862] hover:bg-[#00874E] text-white text-sm font-semibold shrink-0 transition-colors shadow-xs"
-          >
-            View / Download PDF (5.8 MB)
-            <ArrowRightIcon className="w-4 h-4" />
-          </a>
         </div>
       </section>
 

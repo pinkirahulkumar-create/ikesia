@@ -1,34 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MOLECULE_CLASSES, SITE_CONFIG } from "@/data/siteData";
+import { SITE_CONFIG } from "@/data/siteData";
 import ikesiaLogoHd from "../../public/images/ikesia-logo-hd.png";
 import { MailIcon, MapPinIcon, PhoneIcon } from "./Icons";
 
+const USEFUL_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Our Services", href: "/services" },
+  { label: "Careers", href: "/careers" },
+  { label: "Book Appointment", href: SITE_CONFIG.appointmentPath },
+];
+
+const CAPABILITY_LINKS = [
+  { label: "Physicochemical Assays", href: "/services/physicochemical-characterization" },
+  { label: "Functional Bioassays", href: "/services/functional-bioassays" },
+  { label: "Method Qualification", href: "/services/method-qualification" },
+  { label: "Stability & Impurities", href: "/services/stability" },
+  { label: "Fermentation & Downstream", href: "/services/fermentation" },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-[#054229] to-[#043622] text-emerald-50 pt-16 pb-8">
+    <footer className="bg-gradient-to-br from-[#054229] to-[#043622] text-emerald-50 pt-8 sm:pt-10 pb-5">
       <div className="container-boxed">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 pb-6 border-b border-white/15">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="col-span-2 lg:col-span-4 space-y-2.5">
             <Link
               href="/"
-              className="inline-flex items-center rounded-2xl bg-white px-5 py-3.5 shadow-sm"
+              className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-xs"
             >
               <Image
                 src={ikesiaLogoHd}
                 alt="Ikesia Biologics"
-                className="h-24 w-auto object-contain"
+                className="h-12 w-auto object-contain"
               />
             </Link>
-            <p className="text-sm text-emerald-100/85 leading-relaxed">
+            <p className="text-xs text-emerald-100/85 leading-relaxed max-w-sm">
               {SITE_CONFIG.description}
             </p>
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-1.5">
               {SITE_CONFIG.qualityStandards.map((item) => (
                 <span
                   key={item.code}
-                  className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/10 text-emerald-100 border border-white/15"
+                  className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-emerald-100 border border-white/15"
                 >
                   {item.code}
                 </span>
@@ -37,160 +53,74 @@ export default function Footer() {
           </div>
 
           {/* Useful Links */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="col-span-1 lg:col-span-2 space-y-2">
             <h6 className="text-xs font-semibold uppercase tracking-wider text-[#1CD276]">
               Useful Links
             </h6>
-            <ul className="space-y-2 text-sm text-emerald-100/85">
-              <li>
-                <Link href="/" className="hover:text-[#1CD276] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-[#1CD276] transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/about#leadership" className="hover:text-[#1CD276] transition-colors">
-                  Leadership
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="hover:text-[#1CD276] transition-colors">
-                  Our Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/resources#instruments"
-                  className="hover:text-[#1CD276] transition-colors"
-                >
-                  BBC Instruments PDF
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={SITE_CONFIG.appointmentPath}
-                  className="hover:text-[#1CD276] transition-colors"
-                >
-                  Book Appointment
-                </Link>
-              </li>
+            <ul className="space-y-1.5 text-xs sm:text-[13px] text-emerald-100/85">
+              {USEFUL_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-[#1CD276] transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Analytical & Bioprocess Services */}
-          <div className="lg:col-span-3 space-y-3">
+          {/* Core Capabilities */}
+          <div className="col-span-1 lg:col-span-3 space-y-2">
             <h6 className="text-xs font-semibold uppercase tracking-wider text-[#1CD276]">
               Core Capabilities
             </h6>
-            <ul className="space-y-2 text-sm text-emerald-100/85">
-              <li>
-                <Link
-                  href="/services/physicochemical-characterization"
-                  className="hover:text-[#1CD276] transition-colors"
-                >
-                  Physicochemical Characterization
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/functional-bioassays"
-                  className="hover:text-[#1CD276] transition-colors"
-                >
-                  Functional Bioassays
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/method-qualification"
-                  className="hover:text-[#1CD276] transition-colors"
-                >
-                  Method Qualification
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/stability" className="hover:text-[#1CD276] transition-colors">
-                  Stability &amp; Impurity Testing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/reference-standard"
-                  className="hover:text-[#1CD276] transition-colors"
-                >
-                  Reference Standard &amp; Biosimilarity
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/fermentation"
-                  className="hover:text-[#1CD276] transition-colors"
-                >
-                  Fermentation Upscaling &amp; Downstream
-                </Link>
-              </li>
+            <ul className="space-y-1.5 text-xs sm:text-[13px] text-emerald-100/85">
+              {CAPABILITY_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-[#1CD276] transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Office Information & Molecules */}
-          <div className="lg:col-span-3 space-y-4">
-            <div className="space-y-2.5">
-              <h6 className="text-xs font-semibold uppercase tracking-wider text-[#1CD276]">
-                Office Information
-              </h6>
-              <p className="text-sm text-emerald-100/85 flex items-start gap-2">
-                <MapPinIcon className="w-4 h-4 text-[#1CD276] shrink-0 mt-0.5" />
-                <span>{SITE_CONFIG.headOffice.address}</span>
-              </p>
-              <p className="text-sm text-emerald-100/85 flex items-center gap-2">
-                <MailIcon className="w-4 h-4 text-[#1CD276] shrink-0" />
-                <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white">
-                  {SITE_CONFIG.email}
-                </a>
-              </p>
-              <p className="text-sm text-emerald-100/85 flex items-center gap-2">
-                <PhoneIcon className="w-4 h-4 text-[#1CD276] shrink-0" />
-                <a
-                  href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-                  className="hover:text-white"
-                >
-                  {SITE_CONFIG.phone}
-                </a>
-                <span className="text-emerald-200/40">•</span>
-                <a
-                  href={SITE_CONFIG.whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[#1CD276] hover:text-white font-medium"
-                >
-                  WhatsApp
-                </a>
-              </p>
-            </div>
-
-            <div className="space-y-2 pt-1">
-              <h6 className="text-xs font-semibold uppercase tracking-wider text-[#1CD276]">
-                Molecule Coverage
-              </h6>
-              <div className="flex flex-wrap gap-1.5">
-                {MOLECULE_CLASSES.slice(0, 6).map((mol) => (
-                  <Link
-                    key={mol}
-                    href={`/services?modality=${encodeURIComponent(mol)}`}
-                    className="text-xs px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-emerald-50 hover:border-[#1CD276] hover:text-white transition-colors"
-                  >
-                    {mol}
-                  </Link>
-                ))}
-              </div>
-            </div>
+          {/* Office Information */}
+          <div className="col-span-2 lg:col-span-3 space-y-2">
+            <h6 className="text-xs font-semibold uppercase tracking-wider text-[#1CD276]">
+              Office Information
+            </h6>
+            <p className="text-xs text-emerald-100/85 leading-relaxed flex items-start gap-2">
+              <MapPinIcon className="w-3.5 h-3.5 text-[#1CD276] shrink-0 mt-0.5" />
+              <span>{SITE_CONFIG.headOffice.address}</span>
+            </p>
+            <p className="text-xs text-emerald-100/85 flex items-center gap-2">
+              <MailIcon className="w-3.5 h-3.5 text-[#1CD276] shrink-0" />
+              <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white">
+                {SITE_CONFIG.email}
+              </a>
+            </p>
+            <p className="text-xs text-emerald-100/85 flex items-center gap-2">
+              <PhoneIcon className="w-3.5 h-3.5 text-[#1CD276] shrink-0" />
+              <a
+                href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
+                className="hover:text-white"
+              >
+                {SITE_CONFIG.phone}
+              </a>
+              <span className="text-emerald-200/40">•</span>
+              <a
+                href={SITE_CONFIG.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#1CD276] hover:text-white font-medium"
+              >
+                WhatsApp
+              </a>
+            </p>
           </div>
         </div>
 
-        <div className="pt-8 grid grid-cols-1 lg:grid-cols-3 items-center gap-4 text-xs text-emerald-100/75 text-center">
+        <div className="pt-4 grid grid-cols-1 lg:grid-cols-3 items-center gap-2 text-xs text-emerald-100/75 text-center">
           <p className="lg:text-left">© 2026 {SITE_CONFIG.legalName} All rights reserved.</p>
 
           <p className="lg:text-center">

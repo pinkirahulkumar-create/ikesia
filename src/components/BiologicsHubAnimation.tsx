@@ -272,10 +272,10 @@ export default function BiologicsHubAnimation() {
         </div>
 
         {/* Clean Neutral Workbench Container */}
-        <div className="rounded-3xl bg-[#F6F8F7] border border-slate-200/90 p-5 sm:p-8 lg:p-10 shadow-xs">
+        <div className="rounded-3xl bg-[#F6F8F7] border border-slate-200/90 p-5 sm:p-8 lg:p-10 shadow-xs lg:min-h-[612px] flex flex-col">
           {/* MODE 1: MONOCLONAL ANTIBODY EXPLORER */}
           {mode === "antibody" && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1">
               <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 p-5 flex items-center justify-center">
                 <svg
                   viewBox="0 0 460 350"
@@ -522,13 +522,13 @@ export default function BiologicsHubAnimation() {
                   })}
                 </div>
 
-                <div className="bg-white rounded-2xl border border-slate-200/80 p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#054E31]">
+                <div className="bg-white rounded-2xl border border-slate-200/80 p-6 flex-1 min-h-[296px] sm:min-h-[264px] flex flex-col justify-between space-y-4">
+                  <div className="space-y-2 min-h-[184px] sm:min-h-[152px]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#054E31] min-h-[2rem]">
                       {activeHotspot.techniques}
                     </p>
-                    <h3 className="text-xl font-semibold text-[#111916]">{activeHotspot.title}</h3>
-                    <p className="text-sm text-[#5A6560] leading-relaxed">
+                    <h3 className="text-xl font-semibold text-[#111916] min-h-[3.5rem]">{activeHotspot.title}</h3>
+                    <p className="text-sm text-[#5A6560] leading-relaxed min-h-[5.5rem] sm:min-h-[4.25rem]">
                       {activeHotspot.summary}
                     </p>
                   </div>
@@ -548,7 +548,7 @@ export default function BiologicsHubAnimation() {
 
           {/* MODE 2: BIOSIMILARITY SPECTRUM OVERLAY */}
           {mode === "spectrum" && (
-            <div className="space-y-6">
+            <div className="space-y-6 flex-1 flex flex-col justify-between">
               <div className="flex flex-wrap gap-2">
                 {SPECTRUM_DATASETS.map((ds, idx) => {
                   const isActive = idx === spectrumIdx;
@@ -578,7 +578,7 @@ export default function BiologicsHubAnimation() {
                 })}
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1">
                 <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 flex flex-col justify-between">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-3 text-xs">
                     <span className="font-semibold text-[#111916]">{activeSpectrum.label}</span>
@@ -656,8 +656,8 @@ export default function BiologicsHubAnimation() {
                   </svg>
                 </div>
 
-                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
+                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-6 min-h-[290px] lg:min-h-full flex flex-col justify-between space-y-4">
+                  <div className="space-y-3 min-h-[164px]">
                     <span className="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#ECFDF5] text-[#054E31]">
                       {activeSpectrum.metricValue}
                     </span>
@@ -684,7 +684,7 @@ export default function BiologicsHubAnimation() {
 
           {/* MODE 3: LAB-TO-REGULATORY 4-STAGE PIPELINE */}
           {mode === "pipeline" && (
-            <div className="space-y-5">
+            <div className="space-y-5 flex-1 flex flex-col justify-between">
               <div className="hidden lg:block pt-1">
                 <svg viewBox="0 0 800 32" className="w-full h-7 block">
                   <line
@@ -776,7 +776,7 @@ export default function BiologicsHubAnimation() {
                 })}
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-white rounded-2xl border border-slate-200/80 px-6 py-4 min-h-[108px] sm:min-h-[82px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#054E31]">
                     Stage {activeStage.step} Deliverable

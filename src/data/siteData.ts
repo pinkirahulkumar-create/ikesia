@@ -80,7 +80,6 @@ export const SITE_CONFIG = {
   whatsappUrl: "https://wa.me/919611240313",
   contactEndpoint: `${BASE_PATH}/api/contact.php`,
   appointmentPath: "/appointment",
-  instrumentsPdfPath: `${BASE_PATH}/docs/bbc-instruments.pdf`,
   mapEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3890.1145208325806!2d77.65864797507412!3d12.835875587467129!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTLCsDUwJzA5LjIiTiA3N8KwMzknNDAuNCJF!5e0!3m2!1sen!2sin!4v1778172598201!5m2!1sen!2sin",
   headOffice: {
@@ -176,21 +175,25 @@ export const PORTFOLIO_CATEGORIES = [
 export const CAPABILITIES = [
   {
     title: "Physicochemical Characterization",
+    href: "/services/physicochemical-characterization",
     description:
       "Peptide mapping (HPLC/UPLC & LC-MS), N/C-terminal sequencing, intact & subunit mass, MAM PTMs, CD, FTIR, DSC, NMR, cIEF, iCE, SEC-MALS, and AUC.",
   },
   {
     title: "Functional Characterization & Bioassays",
+    href: "/services/functional-bioassays",
     description:
       "Target binding, affinity kinetics, immuno-oncology T-cell/checkpoint assays, ADCC/CDC cytotoxicity, apoptosis, and cAMP/receptor signalling assays.",
   },
   {
     title: "Fermentation Upscaling & Downstream",
+    href: "/services/fermentation",
     description:
       "Scalable microbial and bioprocess fermentation upscaling paired with downstream purification for novel antibodies, biosimilars, and peptides.",
   },
   {
     title: "Biosimilarity & Regulatory Support",
+    href: "/services/biosimilarity",
     description:
       "Reference standard qualification, forced degradation stability studies, impurity characterization, and technical support for regulatory query responses.",
   },
