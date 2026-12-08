@@ -180,13 +180,13 @@ export const CAPABILITIES = [
       "Peptide mapping (HPLC/UPLC & LC-MS), N/C-terminal sequencing, intact & subunit mass, MAM PTMs, CD, FTIR, DSC, NMR, cIEF, iCE, SEC-MALS, and AUC.",
   },
   {
-    title: "Functional Characterization & Bioassays",
+    title: "Immunogenicity Characterization & Bioassays",
     href: "/services/functional-bioassays",
     description:
       "Target binding, affinity kinetics, immuno-oncology T-cell/checkpoint assays, ADCC/CDC cytotoxicity, apoptosis, and cAMP/receptor signalling assays.",
   },
   {
-    title: "Fermentation Upscaling & Downstream",
+    title: "Fermentation & Downstream",
     href: "/services/fermentation",
     description:
       "Scalable microbial and bioprocess fermentation upscaling paired with downstream purification for novel antibodies, biosimilars, and peptides.",
@@ -219,7 +219,7 @@ export const SERVICES: ServiceItem[] = [
     id: "functional",
     anchor: "functional",
     badge: "Cell & Biochemical",
-    title: "Functional Characterization & Bioassays",
+    title: "Immunogenicity Characterization & Bioassays",
     shortDesc: "Binding, immuno-oncology, ADCC/CDC & signalling assays",
     description:
       "Custom cell-based and biochemical bioassays designed for lead clone identification, process development, lot release, stability testing, and biosimilarity comparability using human cell lines and primary cells.",
@@ -287,7 +287,7 @@ export const DETAILED_SERVICES: DetailedServiceSection[] = [
   {
     anchor: "reference-standard",
     badge: "Comparability Baseline",
-    title: "Reference Standard Characterization & Qualification",
+    title: "Reference Standard Qualification",
     description:
       "Comprehensive characterization and qualification of both innovator and biosimilar reference standards for purity, potency, identity, and stability.",
     bullets: [
@@ -299,7 +299,7 @@ export const DETAILED_SERVICES: DetailedServiceSection[] = [
   {
     anchor: "regulatory",
     badge: "Agency Readiness",
-    title: "Technical Support for Regulatory Query Response",
+    title: "Regulatory Support",
     description:
       "Targeted analytical comparability, PTM/impurity elucidation, and bioassay data packages supporting regulatory submissions and authority query responses.",
     bullets: [
@@ -311,7 +311,7 @@ export const DETAILED_SERVICES: DetailedServiceSection[] = [
   {
     anchor: "fermentation",
     badge: "Upstream & Downstream",
-    title: "Fermentation Upscaling & Downstream Purification",
+    title: "Fermentation & Downstream",
     description:
       "Hands-on bioprocess expertise in fermentation upscaling and downstream protein purification bridging early discovery through commercial supply.",
     bullets: [
@@ -590,7 +590,7 @@ export const SERVICE_CATALOG: ServiceCatalogEntry[] = [
     tagCode: "ADCC / IO",
     techniqueCode: "CELL",
     techniqueLabel: "Human Cell Lines & Primary Cell Assays",
-    title: "Functional Characterization & Bioassays",
+    title: "Immunogenicity Characterization & Bioassays",
     shortDesc: "Target binding, immuno-oncology, ADCC/CDC cytotoxicity & signalling",
     description:
       "Custom cell-based and biochemical bioassays designed for lead clone identification, process development, lot release, stability testing, and biosimilarity comparability using human cell lines and primary cells.",
@@ -786,7 +786,7 @@ export const SERVICE_CATALOG: ServiceCatalogEntry[] = [
     tagCode: "RSC / HOS",
     techniqueCode: "LC-MS",
     techniqueLabel: "Innovator & Biosimilar Qualification",
-    title: "Reference Standard Characterization & Qualification",
+    title: "Reference Standard Qualification",
     shortDesc: "Purity, potency, extinction coefficient, HOS & compendial baselines",
     description:
       "Comprehensive characterization and qualification of both innovator and biosimilar reference standards for purity, potency, identity, biophysical higher-order structure, and stability.",
@@ -881,7 +881,7 @@ export const SERVICE_CATALOG: ServiceCatalogEntry[] = [
     tagCode: "Agency Query",
     techniqueCode: "BIOPHYS",
     techniqueLabel: "Orthogonal CMC Query Packages",
-    title: "Technical Support for Regulatory Query Response",
+    title: "Regulatory Support",
     shortDesc: "Targeted comparability, impurity & bioassay dossiers for agency queries",
     description:
       "Targeted analytical comparability, PTM/impurity elucidation, and bioassay data packages supporting regulatory submissions and technical responses to regulatory authority queries.",
@@ -930,7 +930,7 @@ export const SERVICE_CATALOG: ServiceCatalogEntry[] = [
     tagCode: "Bioprocess",
     techniqueCode: "BIOPROC",
     techniqueLabel: "Upstream Bioreactor & Protein Purification",
-    title: "Fermentation Upscaling & Downstream Purification",
+    title: "Fermentation & Downstream",
     shortDesc: "Upstream fermentation upscaling & downstream protein purification",
     description:
       "Hands-on bioprocess expertise in fermentation upscaling and downstream protein purification bridging early discovery, biosimilars, novel antibodies, and commercial supply.",

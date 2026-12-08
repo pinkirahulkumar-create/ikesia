@@ -5,7 +5,7 @@ import ServicesExplorerClient from "@/components/ServicesExplorerClient";
 export const metadata: Metadata = {
   title: "Services — Characterization, Bioassays, Biosimilarity & Bioprocess",
   description:
-    "Browse and filter all 9 Ikesia Biologics development services: physicochemical characterization, functional bioassays, method qualification, stability, impurities, reference standards, biosimilarity, regulatory query support, and fermentation upscaling.",
+    "Browse and filter all 9 Ikesia Biologics development services: physicochemical characterization, immunogenicity characterization & bioassays, method development & qualification, stability testing & forced degradation, impurity characterization, reference standard qualification, biosimilarity assessment, regulatory support, and fermentation & downstream.",
 };
 
 export default function ServicesPage() {

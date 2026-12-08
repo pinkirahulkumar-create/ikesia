@@ -17,14 +17,14 @@ import {
 const SERVICE_LINKS = [
   { label: "All Development Services", href: "/services" },
   { label: "Physicochemical Characterization", href: "/services/physicochemical-characterization" },
-  { label: "Functional Characterization & Bioassays", href: "/services/functional-bioassays" },
+  { label: "Immunogenicity Characterization & Bioassays", href: "/services/functional-bioassays" },
   { label: "Method Development & Qualification", href: "/services/method-qualification" },
   { label: "Stability Testing & Forced Degradation", href: "/services/stability" },
   { label: "Impurity Characterization", href: "/services/impurities" },
   { label: "Reference Standard Qualification", href: "/services/reference-standard" },
   { label: "Biosimilarity Assessment", href: "/services/biosimilarity" },
-  { label: "Regulatory Query Support", href: "/services/regulatory" },
-  { label: "Fermentation Upscaling & Downstream", href: "/services/fermentation" },
+  { label: "Regulatory Support", href: "/services/regulatory" },
+  { label: "Fermentation & Downstream", href: "/services/fermentation" },
 ];
 
 export default function Navbar() {

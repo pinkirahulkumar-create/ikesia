@@ -32,7 +32,7 @@ function ContactFormInner({
   const [phone, setPhone] = useState("");
   const [moleculeClass, setMoleculeClass] = useState("mAb / Bispecific mAb");
   const [inquiryType, setInquiryType] = useState(
-    serviceParam || "Biologics Characterization"
+    serviceParam || "Physicochemical Characterization"
   );
   const [message, setMessage] = useState(
     productParam
@@ -299,11 +299,11 @@ function ContactFormInner({
             onChange={(e) => setInquiryType(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#111916] bg-white focus:outline-none focus:border-[#00A862]"
           >
-            <option value="Biologics Characterization">
-              Physicochemical &amp; Structural Characterization
+            <option value="Physicochemical Characterization">
+              Physicochemical Characterization
             </option>
-            <option value="Functional Characterization & Bioassays">
-              Functional Characterization &amp; Bioassays
+            <option value="Immunogenicity Characterization & Bioassays">
+              Immunogenicity Characterization &amp; Bioassays
             </option>
             <option value="Method Development & Qualification">
               Method Development &amp; Qualification
@@ -316,12 +316,8 @@ function ContactFormInner({
               Reference Standard Qualification
             </option>
             <option value="Biosimilarity Assessment">Biosimilarity Assessment</option>
-            <option value="Regulatory Query Support">
-              Technical Support for Regulatory Query Response
-            </option>
-            <option value="Fermentation Upscaling & Downstream">
-              Fermentation Upscaling &amp; Downstream Purification
-            </option>
+            <option value="Regulatory Support">Regulatory Support</option>
+            <option value="Fermentation & Downstream">Fermentation &amp; Downstream</option>
           </select>
         </div>
       </div>

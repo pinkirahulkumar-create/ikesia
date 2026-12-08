@@ -13,13 +13,15 @@ const TIME_SLOTS = [
 ] as const;
 
 const TOPICS = [
-  "Physicochemical & Structural Characterization",
-  "Functional Characterization & Bioassays",
+  "Physicochemical Characterization",
+  "Immunogenicity Characterization & Bioassays",
   "Method Development & Qualification",
-  "Stability Testing & Impurity Characterization",
-  "Reference Standard & Biosimilarity Assessment",
-  "Fermentation Upscaling & Downstream Purification",
-  "Technical Support for Regulatory Query Response",
+  "Stability Testing & Forced Degradation",
+  "Impurity Characterization",
+  "Reference Standard Qualification",
+  "Biosimilarity Assessment",
+  "Regulatory Support",
+  "Fermentation & Downstream",
 ] as const;
 
 function buildGoogleCalendarLink({

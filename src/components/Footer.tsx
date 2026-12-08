@@ -14,7 +14,7 @@ const USEFUL_LINKS = [
 
 const CAPABILITY_LINKS = [
   { label: "Physicochemical Assays", href: "/services/physicochemical-characterization" },
-  { label: "Functional Bioassays", href: "/services/functional-bioassays" },
+  { label: "Immunogenicity & Bioassays", href: "/services/functional-bioassays" },
   { label: "Method Qualification", href: "/services/method-qualification" },
   { label: "Stability & Impurities", href: "/services/stability" },
   { label: "Fermentation & Downstream", href: "/services/fermentation" },
