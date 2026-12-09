@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import BackToTopButton from "@/components/BackToTopButton";
+import BreadcrumbBar from "@/components/BreadcrumbBar";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { SITE_CONFIG } from "@/data/siteData";
@@ -18,6 +19,9 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  verification: {
+    google: "KyZX-uFKg7v4aNZyy6Bzov8TbkXvwQ2-4xWWnpFHmOc",
+  },
 };
 
 export default function RootLayout({
@@ -29,6 +33,7 @@ export default function RootLayout({
     <html lang="en" className={`${poppins.variable} h-full antialiased`}>
       <body className={`${poppins.className} min-h-full flex flex-col bg-white text-[#111916]`}>
         <Navbar />
+        <BreadcrumbBar />
         <main className="flex-1">{children}</main>
         <Footer />
         <BackToTopButton />

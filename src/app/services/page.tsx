@@ -13,9 +13,8 @@ export default function ServicesPage() {
     <Suspense
       fallback={
         <div>
-          <section className="bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-14">
+          <section className="bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-7 sm:py-9">
             <div className="container-boxed space-y-3">
-              <p className="text-xs text-emerald-100/80">Home &gt; Services</p>
               <h1 className="text-4xl sm:text-5xl font-bold text-[#1CD276]">Services</h1>
               <p className="text-sm text-emerald-50/85 font-light">
                 Loading Ikesia Biologics service catalog...

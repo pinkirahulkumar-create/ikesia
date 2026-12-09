@@ -51,39 +51,39 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-slate-200/80 shadow-xs">
-      {/* Crisp White Top Utility Bar */}
-      <div className="hidden sm:block bg-white border-b border-slate-200/70 text-[#475550] text-xs">
+      {/* Dark Forest Emerald Top Utility Bar */}
+      <div className="hidden sm:block bg-[#043622] border-b border-[#086B43]/60 text-emerald-50/90 text-xs">
         <div className="container-boxed py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#111916]">
-              <MapPinIcon className="w-3.5 h-3.5 text-[#00A862]" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-white">
+              <MapPinIcon className="w-3.5 h-3.5 text-[#1CD276]" />
               Electronic City, Bengaluru • India
             </span>
-            <span className="hidden sm:inline text-slate-300">|</span>
+            <span className="hidden sm:inline text-emerald-200/30">|</span>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="inline-flex items-center gap-1.5 hover:text-[#00A862] transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-[#1CD276] transition-colors"
             >
-              <MailIcon className="w-3.5 h-3.5 text-[#00A862]" />
+              <MailIcon className="w-3.5 h-3.5 text-[#1CD276]" />
               {SITE_CONFIG.email}
             </a>
             <a
               href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-              className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#00A862] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#1CD276] transition-colors"
             >
-              <PhoneIcon className="w-3.5 h-3.5 text-[#00A862]" />
+              <PhoneIcon className="w-3.5 h-3.5 text-[#1CD276]" />
               {SITE_CONFIG.phone}
             </a>
           </div>
           <div className="flex items-center gap-4">
             <Link
               href={SITE_CONFIG.appointmentPath}
-              className="hover:text-[#00A862] transition-colors font-medium text-[#111916]"
+              className="hover:text-[#1CD276] transition-colors font-medium text-white"
             >
               Book Appointment
             </Link>
-            <span className="inline-flex items-center gap-1 text-[#5A6560] font-medium">
-              <GlobeIcon className="w-3.5 h-3.5 text-[#00A862]" />
+            <span className="inline-flex items-center gap-1 text-emerald-100/90 font-medium">
+              <GlobeIcon className="w-3.5 h-3.5 text-[#1CD276]" />
               EN
             </span>
           </div>

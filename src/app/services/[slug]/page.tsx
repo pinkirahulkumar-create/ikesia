@@ -185,7 +185,7 @@ export default async function ServiceDetailPage({
   return (
     <div>
       {/* RICH JEWEL EMERALD HERO HEADER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-14 lg:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-8 sm:py-10">
         {isPhysicochemical || isBioassays ? (
           <InstrumentCarouselClient
             slides={isPhysicochemical ? HERO_INSTRUMENT_SLIDES : HERO_BIOASSAY_SLIDES}
@@ -197,22 +197,7 @@ export default async function ServiceDetailPage({
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:56px_100%]"
           />
         )}
-        <div className="container-boxed relative z-10 space-y-6">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-xs text-emerald-100/80"
-          >
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <span>&gt;</span>
-            <Link href="/services" className="hover:text-white transition-colors">
-              Services
-            </Link>
-            <span>&gt;</span>
-            <span className="text-white font-medium">{service.title}</span>
-          </nav>
-
+        <div className="container-boxed relative z-10">
           <div className="max-w-3xl space-y-4">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#1CD276]">

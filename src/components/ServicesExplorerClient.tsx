@@ -148,7 +148,7 @@ function ServicesExplorerInner({
   return (
     <div>
       {/* RICH JEWEL EMERALD HERO SEARCH & QUICK MODALITY BAR */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-12 lg:py-16">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-7 sm:py-9">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:56px_100%]"
@@ -156,17 +156,6 @@ function ServicesExplorerInner({
         <div className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-[#1CD276]/15 blur-3xl" />
 
         <div className="container-boxed relative z-10 space-y-6">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs text-emerald-100/80"
-          >
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <span>&gt;</span>
-            <span className="text-white font-medium">Services</span>
-          </nav>
-
           <div className="max-w-3xl space-y-2.5">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#1CD276]">
               Services
