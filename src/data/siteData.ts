@@ -96,12 +96,6 @@ export const SITE_CONFIG = {
         "Plot No. 110-O/1, West Lane Number 10 — mass spectrometry, chromatographic, biophysical, and cell-based bioassay facility.",
     },
     {
-      city: "Bangalore Bio-Innovation Centre (BBC)",
-      role: "Biotech Start-Up & R&D Lab Space",
-      detail:
-        "Located in India's premier biotech hub for collaborative biosimilar, peptide, and novel antibody R&D programs.",
-    },
-    {
       city: "Fermentation & Downstream Suite",
       role: "Upscaling & Protein Purification",
       detail:
@@ -505,7 +499,7 @@ export const FAQS: FaqItem[] = [
     number: "05",
     question: "Where are your laboratories located and how can we schedule a meeting?",
     answer:
-      "Our Electronic City Phase-1 laboratory is located at Ground Floor, Plot No. 110-O/1, West Lane Number 10, Opposite Hotel Radha Regent, Bengaluru 560100, and we also maintain lab space at the Bangalore Bio-Innovation Centre (BBC). You can call +91 96112 40313, email info@ikesiabiologics.com, or book an online appointment directly.",
+      "Our Electronic City Phase-1 laboratory is located at Ground Floor, Plot No. 110-O/1, West Lane Number 10, Opposite Hotel Radha Regent, Bengaluru 560100. You can call +91 96112 40313, email info@ikesiabiologics.com, or book an online appointment directly.",
   },
 ];
 

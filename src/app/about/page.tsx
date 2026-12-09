@@ -9,7 +9,7 @@ import rekhaImg from "../../../public/images/rekha.jpg";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Ikesia Biologics Pvt. Ltd., our Bangalore Bio-Innovation Centre & Electronic City facilities, leadership, and biotherapeutic R&D expertise.",
+    "Learn about Ikesia Biologics Pvt. Ltd., our Electronic City, Bengaluru facilities, leadership, and biotherapeutic R&D expertise.",
 };
 
 const LEADER_IMAGES = {

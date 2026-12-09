@@ -140,7 +140,7 @@ export default function ResourcesPage() {
               Collaborate with experts in analytical biotherapeutics &amp; fermentation
             </h2>
             <p className="text-sm text-emerald-50/85 font-light">
-              Located at Electronic City Phase-1 &amp; Bangalore Bio-Innovation Centre. Reach out to{" "}
+              Located at Electronic City Phase-1, Bengaluru. Reach out to{" "}
               {SITE_CONFIG.email} for scientific roles in LC-MS, bioassays, and bioprocessing.
             </p>
           </div>

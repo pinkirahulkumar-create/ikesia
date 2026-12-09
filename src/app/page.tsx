@@ -40,7 +40,7 @@ export default function HomePage() {
         <div className="container-boxed relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-4 sm:space-y-6">
             <span className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] sm:text-xs font-medium tracking-wide text-[#1CD276]">
-              Bengaluru • Electronic City Phase-1 • BBC
+              Bengaluru • Electronic City Phase-1
             </span>
 
             <h1 className="text-[28px] sm:text-5xl lg:text-[54px] font-bold leading-[1.15] sm:leading-[1.1] tracking-tight">
@@ -114,9 +114,9 @@ export default function HomePage() {
                 <span className="text-[#00A862]">early clone screening</span> to dossier release.
               </h2>
               <p className="text-sm sm:text-base text-[#5A6560] leading-relaxed">
-                Operating out of Electronic City Phase-1 and the Bangalore Bio-Innovation Centre
-                (BBC), our team supports large and small molecule characterization alongside
-                in-house biosimilar and novel antibody pipelines.
+                Operating out of Electronic City Phase-1, Bengaluru, our team supports large and
+                small molecule characterization alongside in-house biosimilar and novel antibody
+                pipelines.
               </p>
               <div className="pt-1">
                 <Link

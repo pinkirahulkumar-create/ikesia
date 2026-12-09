@@ -47,9 +47,8 @@ export default function CareersPage() {
             <span className="text-[#1CD276]">biotherapeutics</span> R&amp;D
           </h1>
           <p className="text-sm sm:text-base text-emerald-50/90 leading-relaxed font-light">
-            Located at Electronic City Phase-1 &amp; Bangalore Bio-Innovation Centre (BBC), our team
-            advances analytical characterization, bioassays, fermentation upscaling, and biosimilar
-            comparability from Bengaluru.
+            Located at Electronic City Phase-1, Bengaluru, our team advances analytical
+            characterization, bioassays, fermentation upscaling, and biosimilar comparability.
           </p>
         </div>
       </section>

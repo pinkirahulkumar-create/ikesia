@@ -9,6 +9,9 @@ import {
   PhoneIcon,
   ShieldIcon,
 } from "@/components/Icons";
+import InstrumentCarouselClient, {
+  type InstrumentSlide,
+} from "@/components/InstrumentCarouselClient";
 import {
   ASSAY_CAPABILITIES,
   getServiceBySlug,
@@ -18,12 +21,120 @@ import {
 import aboutLabImg from "../../../../public/images/about-lab.png";
 import bioassaysImg from "../../../../public/images/bioassays.jpg";
 import characterizationImg from "../../../../public/images/characterization.png";
+import haierBiomedicalImg from "../../../../public/images/instruments/haier-biomedical.png";
+import jascoFp8350Img from "../../../../public/images/instruments/jasco-fp8350.jpg";
+import jascoFtir4xImg from "../../../../public/images/instruments/jasco-ftir-4x.jpg";
+import jascoJ815CdImg from "../../../../public/images/instruments/jasco-j815-cd.jpg";
+import optimaAucConsoleImg from "../../../../public/images/instruments/optima-auc-console.jpg";
+import optimaAucFrontImg from "../../../../public/images/instruments/optima-auc-front.jpg";
+import optimaAucImg from "../../../../public/images/instruments/optima-auc.jpg";
+import zetasizerAdvanceImg from "../../../../public/images/instruments/zetasizer-advance.jpg";
+import zetasizerTopImg from "../../../../public/images/instruments/zetasizer-top.jpg";
 
 const SERVICE_IMAGES = {
   characterization: characterizationImg,
   bioassays: bioassaysImg,
   lab: aboutLabImg,
 };
+
+const HERO_INSTRUMENT_SLIDES: readonly InstrumentSlide[] = [
+  {
+    src: optimaAucImg,
+    name: "Beckman Coulter Optima AUC",
+    tag: "Analytical Ultracentrifugation",
+    objectPos: "object-center",
+  },
+  {
+    src: zetasizerAdvanceImg,
+    name: "Malvern Zetasizer Advance",
+    tag: "DLS / Light Scattering",
+    objectPos: "object-[center_65%]",
+  },
+  {
+    src: jascoJ815CdImg,
+    name: "JASCO J-815 CD Spectrometer",
+    tag: "Circular Dichroism",
+    objectPos: "object-center",
+  },
+];
+
+const DISTRIBUTED_INSTRUMENTS: readonly InstrumentSlide[] = [
+  {
+    src: jascoFtir4xImg,
+    name: "JASCO FT/IR-4X",
+    tag: "FTIR Spectroscopy",
+    objectPos: "object-[center_65%]",
+  },
+  {
+    src: jascoFp8350Img,
+    name: "JASCO FP-8350",
+    tag: "Fluorescence Spectroscopy",
+    objectPos: "object-[center_70%]",
+  },
+  {
+    src: zetasizerTopImg,
+    name: "Malvern Zetasizer Advance Pro",
+    tag: "Dynamic Light Scattering",
+    objectPos: "object-[center_55%]",
+  },
+  {
+    src: optimaAucConsoleImg,
+    name: "Beckman Coulter Optima AUC",
+    tag: "Ultracentrifugation Unit",
+    objectPos: "object-[center_65%]",
+  },
+  {
+    src: optimaAucFrontImg,
+    name: "Optima AUC Analytical Suite",
+    tag: "Facility Equipment",
+    objectPos: "object-[center_65%]",
+  },
+];
+
+const HERO_BIOASSAY_SLIDES: readonly InstrumentSlide[] = [
+  {
+    src: characterizationImg,
+    name: "Biologics Analytical & Assay Lab",
+    tag: "Binding & Potency",
+    objectPos: "object-center",
+  },
+  {
+    src: haierBiomedicalImg,
+    name: "Haier Biomedical CO2 Incubator",
+    tag: "Cell Culture Suite",
+    fit: "contain",
+    bgClass: "bg-[#03140D]",
+    objectPos: "object-center",
+  },
+  {
+    src: bioassaysImg,
+    name: "Immunogenicity & Cellular Potency",
+    tag: "ADCC • CDC • Cell Assays",
+    objectPos: "object-center",
+  },
+];
+
+function InstrumentFigure({ inst }: { inst: InstrumentSlide }) {
+  return (
+    <div className="rounded-xl border border-slate-200/90 bg-white overflow-hidden shadow-xs">
+      <div className={`aspect-[4/3] overflow-hidden ${inst.bgClass ?? "bg-[#F6F8F7]"}`}>
+        <Image
+          src={inst.src}
+          alt={inst.name}
+          className={`w-full h-full ${inst.fit === "contain" ? "object-contain" : "object-cover"} ${
+            inst.objectPos ?? "object-center"
+          }`}
+        />
+      </div>
+      <div className="px-3 py-2 flex items-center justify-between gap-2 border-t border-slate-100">
+        <span className="text-xs font-semibold text-[#111916] truncate">{inst.name}</span>
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#00A862] shrink-0">
+          {inst.tag}
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return SERVICE_CATALOG.map((service) => ({
@@ -61,6 +172,8 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
+  const isPhysicochemical = service.slug === "physicochemical-characterization";
+  const isBioassays = service.slug === "functional-bioassays";
   const relatedAssays = ASSAY_CAPABILITIES.filter((assay) =>
     service.relatedAssayIds.includes(assay.id)
   );
@@ -72,11 +185,18 @@ export default async function ServiceDetailPage({
   return (
     <div>
       {/* RICH JEWEL EMERALD HERO HEADER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-14 lg:py-18">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:56px_100%]"
-        />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-14 lg:py-20">
+        {isPhysicochemical || isBioassays ? (
+          <InstrumentCarouselClient
+            slides={isPhysicochemical ? HERO_INSTRUMENT_SLIDES : HERO_BIOASSAY_SLIDES}
+            intervalMs={3500}
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:56px_100%]"
+          />
+        )}
         <div className="container-boxed relative z-10 space-y-6">
           <nav
             aria-label="Breadcrumb"
@@ -103,11 +223,11 @@ export default async function ServiceDetailPage({
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-bold leading-tight text-white">
+            <h1 className="text-3xl sm:text-5xl font-bold leading-tight text-white drop-shadow-xs">
               {service.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-emerald-50/90 leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-emerald-50/95 leading-relaxed font-light drop-shadow-xs">
               {service.description}
             </p>
 
@@ -146,35 +266,76 @@ export default async function ServiceDetailPage({
             </div>
 
             <div className="space-y-5">
-              {service.scopeGroups.map((group) => (
-                <div
-                  key={group.heading}
-                  className="rounded-2xl bg-[#F6F8F7] border border-slate-200/80 p-6 sm:p-7 space-y-4"
-                >
-                  <h3 className="text-lg font-semibold text-[#111916]">{group.heading}</h3>
-                  <ul className="space-y-3">
-                    {group.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-3 text-sm text-[#111916] leading-relaxed"
-                      >
-                        <CheckCircleIcon className="w-5 h-5 text-[#00A862] shrink-0 mt-0.5" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              {service.scopeGroups.map((group, idx) => {
+                const isFirstVisual = isPhysicochemical && idx === 0;
+                const isHosDuo = isPhysicochemical && idx === 2;
+                return (
+                  <div
+                    key={group.heading}
+                    className="rounded-2xl bg-[#F6F8F7] border border-slate-200/80 p-6 sm:p-7 space-y-5"
+                  >
+                    <div
+                      className={
+                        isFirstVisual
+                          ? "grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+                          : undefined
+                      }
+                    >
+                      {isFirstVisual && (
+                        <div className="md:col-span-5">
+                          <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[0]} />
+                        </div>
+                      )}
+                      <div className={isFirstVisual ? "md:col-span-7 space-y-4" : "space-y-4"}>
+                        <h3 className="text-lg font-semibold text-[#111916]">{group.heading}</h3>
+                        <ul className="space-y-3">
+                          {group.points.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-3 text-sm text-[#111916] leading-relaxed"
+                            >
+                              <CheckCircleIcon className="w-5 h-5 text-[#00A862] shrink-0 mt-0.5" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {isHosDuo && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[1]} />
+                        <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[2]} />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00A862]">
-                <FlaskIcon className="w-4 h-4" />
-                Instrumentation &amp; Platforms
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <div
+                className={
+                  isPhysicochemical
+                    ? "grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+                    : "space-y-3"
+                }
+              >
+                <div className={isPhysicochemical ? "md:col-span-7 space-y-3" : "space-y-3"}>
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00A862]">
+                    <FlaskIcon className="w-4 h-4" />
+                    Instrumentation &amp; Platforms
+                  </div>
+                  <p className="text-sm sm:text-base font-medium text-[#111916] leading-relaxed">
+                    {service.instruments}
+                  </p>
+                </div>
+                {isPhysicochemical && (
+                  <div className="md:col-span-5">
+                    <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[3]} />
+                  </div>
+                )}
               </div>
-              <p className="text-sm sm:text-base font-medium text-[#111916] leading-relaxed">
-                {service.instruments}
-              </p>
             </div>
 
             {relatedAssays.length > 0 && (
@@ -214,13 +375,17 @@ export default async function ServiceDetailPage({
 
           {/* Right Sticky Sidebar */}
           <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
-            <div className="rounded-2xl border border-slate-200 bg-[#F6F8F7] p-2">
-              <Image
-                src={SERVICE_IMAGES[service.imageKey]}
-                alt={service.title}
-                className="w-full h-52 object-cover rounded-xl"
-              />
-            </div>
+            {isPhysicochemical ? (
+              <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[4]} />
+            ) : (
+              <div className="rounded-2xl border border-slate-200 bg-[#F6F8F7] p-2">
+                <Image
+                  src={SERVICE_IMAGES[service.imageKey]}
+                  alt={service.title}
+                  className="w-full h-52 object-cover rounded-xl"
+                />
+              </div>
+            )}
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00A862]">
