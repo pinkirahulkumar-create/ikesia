@@ -42,11 +42,11 @@ export default function ResourcesPage() {
           <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#1CD276]">
             Scientific Resources
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold">
+          <h1 className="text-2xl sm:text-3xl font-bold">
             Technical Platforms, <span className="text-[#1CD276]">Qualification</span> &amp;
             Careers
           </h1>
-          <p className="text-base text-emerald-50/90 font-light">
+          <p className="text-base sm:text-lg text-emerald-50/90 font-normal leading-relaxed">
             Analytical depth, regulatory qualification workflows, and scientific career
             opportunities in Bangalore&apos;s biotech ecosystem.
           </p>

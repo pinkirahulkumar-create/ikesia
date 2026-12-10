@@ -20,11 +20,11 @@ export default function ProductsPage() {
           <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#1CD276]">
             Assay &amp; Capability Matrix
           </span>
-          <h1 className="text-3xl sm:text-5xl font-bold">
+          <h1 className="text-2xl sm:text-3xl font-bold">
             Biologics <span className="text-[#1CD276]">Characterization</span> &amp; Bioassay
             Platforms
           </h1>
-          <p className="text-sm sm:text-base text-emerald-50/90 leading-relaxed font-light">
+          <p className="text-base sm:text-lg text-emerald-50/90 leading-relaxed font-normal">
             Explore our analytical, biophysical, cellular, and bioprocessing capabilities covering
             mAbs, bispecific mAbs, peptides, hormones, insulins, ADCs, fusion proteins, and
             glycoproteins.

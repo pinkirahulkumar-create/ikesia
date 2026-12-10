@@ -29,11 +29,11 @@ export default function CareersPage() {
           <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#1CD276] backdrop-blur-xs">
             Careers at Ikesia Biologics
           </span>
-          <h1 className="text-3xl sm:text-5xl font-bold leading-tight drop-shadow-xs">
+          <h1 className="text-2xl sm:text-3xl font-bold leading-tight drop-shadow-xs">
             Build your scientific career in{" "}
             <span className="text-[#1CD276]">biotherapeutics</span> R&amp;D
           </h1>
-          <p className="text-sm sm:text-base text-emerald-50/95 leading-relaxed font-light drop-shadow-xs">
+          <p className="text-base sm:text-lg text-emerald-50/95 leading-relaxed font-normal drop-shadow-xs">
             Located at Electronic City Phase-1, Bengaluru, our team advances analytical
             characterization, bioassays, fermentation upscaling, and biosimilar comparability.
           </p>

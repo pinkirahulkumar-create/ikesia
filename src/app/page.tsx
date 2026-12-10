@@ -30,13 +30,13 @@ export default function HomePage() {
               Bengaluru • Electronic City Phase-1
             </span>
 
-            <h1 className="text-[28px] sm:text-5xl lg:text-[54px] font-bold leading-[1.15] sm:leading-[1.1] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight">
               State-of-the-art{" "}
               <span className="text-[#1CD276]">biologics</span>{" "}
               development services.
             </h1>
 
-            <p className="text-sm sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl font-light">
+            <p className="text-base sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl font-normal">
               Ikesia Biologics delivers analytical characterization, cell-based bioassays,
               fermentation upscaling, and downstream purification from India&apos;s biotech hub—
               advancing biosimilars, novel antibodies, peptides, and complex molecules.

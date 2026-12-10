@@ -21,10 +21,10 @@ export default function AppointmentPage() {
           <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#1CD276]">
             Consultation Scheduling
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold">
+          <h1 className="text-2xl sm:text-3xl font-bold">
             Book an <span className="text-[#1CD276]">Appointment</span>
           </h1>
-          <p className="text-base text-emerald-50/90 font-light">
+          <p className="text-base sm:text-lg text-emerald-50/90 font-normal leading-relaxed">
             Select a convenient date and time slot to speak with our biologics characterization,
             bioassay, or fermentation leadership team.
           </p>

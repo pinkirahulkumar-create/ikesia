@@ -23,10 +23,10 @@ export default function ContactPage() {
           <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#1CD276]">
             Contact Ikesia Biologics
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold">
+          <h1 className="text-2xl sm:text-3xl font-bold">
             Get in <span className="text-[#1CD276]">Touch</span> With Us
           </h1>
-          <p className="text-base text-emerald-50/90 font-light">
+          <p className="text-base sm:text-lg text-emerald-50/90 font-normal leading-relaxed">
             Reach our Electronic City Phase-1 laboratory and scientific leadership in Bengaluru to
             discuss your biologics development program.
           </p>

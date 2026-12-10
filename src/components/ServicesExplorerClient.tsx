@@ -157,10 +157,10 @@ function ServicesExplorerInner({
 
         <div className="container-boxed relative z-10 space-y-6">
           <div className="max-w-3xl space-y-2.5">
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#1CD276]">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1CD276]">
               Services
             </h1>
-            <p className="text-sm sm:text-base text-emerald-50/90 leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-emerald-50/90 leading-relaxed font-normal">
               Search the complete Ikesia Biologics service range by therapeutic modality,
               characterization platform, bioassay workflow, or regulatory deliverable.
             </p>

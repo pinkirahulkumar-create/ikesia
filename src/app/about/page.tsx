@@ -99,11 +99,11 @@ export default function AboutPage() {
             Our Company
           </span>
 
-          <h1 className="text-3xl sm:text-5xl font-bold text-white mb-4 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-4 tracking-tight">
             About <span className="text-[#1CD276]">Ikesia Biologics</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-emerald-50/90 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-base sm:text-lg text-emerald-50/90 max-w-2xl mx-auto font-normal leading-relaxed">
             Advancing Biotherapeutic Characterization, Immunogenicity Bioassays &amp; Bioprocessing
             Excellence from Electronic City, Bengaluru.
           </p>

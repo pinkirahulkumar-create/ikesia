@@ -6,19 +6,15 @@ import {
   ArrowRightIcon,
   CheckCircleIcon,
   FlaskIcon,
-  PhoneIcon,
-  ShieldIcon,
 } from "@/components/Icons";
 import InstrumentCarouselClient, {
   type InstrumentSlide,
 } from "@/components/InstrumentCarouselClient";
 import {
-  ASSAY_CAPABILITIES,
   getServiceBySlug,
   SERVICE_CATALOG,
   SITE_CONFIG,
 } from "@/data/siteData";
-import aboutLabImg from "../../../../public/images/about-lab.png";
 import bioassaysImg from "../../../../public/images/bioassays.jpg";
 import characterizationImg from "../../../../public/images/characterization.png";
 import agilent1290UhplcImg from "../../../../public/images/instruments/agilent-1290-uhplc.jpg";
@@ -30,7 +26,7 @@ import ikaHabitatBioreactorImg from "../../../../public/images/instruments/ika-h
 import ikaHabitatControlImg from "../../../../public/images/instruments/ika-habitat-control.jpg";
 import jascoFp8350Img from "../../../../public/images/instruments/jasco-fp8350.jpg";
 import jascoFtir4xImg from "../../../../public/images/instruments/jasco-ftir-4x.jpg";
-import jascoJ815CdImg from "../../../../public/images/instruments/jasco-j815-cd.jpg";
+import lcmsAnalyticalBenchImg from "../../../../public/images/instruments/lcms-analytical-bench.jpg";
 import optimaAucConsoleImg from "../../../../public/images/instruments/optima-auc-console.jpg";
 import optimaAucFrontImg from "../../../../public/images/instruments/optima-auc-front.jpg";
 import optimaAucImg from "../../../../public/images/instruments/optima-auc.jpg";
@@ -40,13 +36,6 @@ import spectramaxId5Img from "../../../../public/images/instruments/spectramax-i
 import stabilityChambersSuiteImg from "../../../../public/images/instruments/stability-chambers-suite.jpg";
 import watersArcWyattMalsImg from "../../../../public/images/instruments/waters-arc-wyatt-mals.jpg";
 import zetasizerAdvanceImg from "../../../../public/images/instruments/zetasizer-advance.jpg";
-import zetasizerTopImg from "../../../../public/images/instruments/zetasizer-top.jpg";
-
-const SERVICE_IMAGES = {
-  characterization: characterizationImg,
-  bioassays: bioassaysImg,
-  lab: aboutLabImg,
-};
 
 const HERO_INSTRUMENT_SLIDES: readonly InstrumentSlide[] = [
   {
@@ -60,12 +49,6 @@ const HERO_INSTRUMENT_SLIDES: readonly InstrumentSlide[] = [
     name: "Malvern Zetasizer Advance",
     tag: "DLS / Light Scattering",
     objectPos: "object-[center_65%]",
-  },
-  {
-    src: jascoJ815CdImg,
-    name: "JASCO J-815 CD Spectrometer",
-    tag: "Circular Dichroism",
-    objectPos: "object-center",
   },
 ];
 
@@ -83,10 +66,10 @@ const DISTRIBUTED_INSTRUMENTS: readonly InstrumentSlide[] = [
     objectPos: "object-[center_70%]",
   },
   {
-    src: zetasizerTopImg,
-    name: "Malvern Zetasizer Advance Pro",
-    tag: "Dynamic Light Scattering",
-    objectPos: "object-[center_55%]",
+    src: lcmsAnalyticalBenchImg,
+    name: "LC-MS/MS Analytical Bench",
+    tag: "MAM & Peptide Mapping",
+    objectPos: "object-center",
   },
   {
     src: optimaAucConsoleImg,
@@ -292,13 +275,6 @@ export default async function ServiceDetailPage({
               : isFermentation
                 ? HERO_FERMENTATION_SLIDES
                 : null;
-  const relatedAssays = ASSAY_CAPABILITIES.filter((assay) =>
-    service.relatedAssayIds.includes(assay.id)
-  );
-  const siblingServices = SERVICE_CATALOG.filter((item) => item.slug !== service.slug).slice(
-    0,
-    3
-  );
 
   return (
     <div>
@@ -323,11 +299,11 @@ export default async function ServiceDetailPage({
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-bold leading-tight text-white drop-shadow-xs">
+            <h1 className="text-2xl sm:text-3xl font-bold leading-tight text-white drop-shadow-xs">
               {service.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-emerald-50/95 leading-relaxed font-light drop-shadow-xs">
+            <p className="text-base sm:text-lg text-emerald-50/95 leading-relaxed font-normal drop-shadow-xs">
               {service.description}
             </p>
 
@@ -350,11 +326,10 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      {/* MAIN TECHNICAL SCOPE + SIDEBAR */}
+      {/* MAIN TECHNICAL SCOPE */}
       <section className="py-16 bg-white">
-        <div className="container-boxed grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Detailed Scope & Related Assays */}
-          <div className="lg:col-span-8 space-y-8">
+        <div className="container-boxed">
+          <div className="max-w-5xl space-y-8">
             <div className="space-y-2">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#ECFDF5] border border-emerald-200/70 text-xs font-semibold text-[#00A862]">
                 Detailed Technical Scope
@@ -368,6 +343,7 @@ export default async function ServiceDetailPage({
             <div className="space-y-5">
               {service.scopeGroups.map((group, idx) => {
                 const isFirstVisual = isPhysicochemical && idx === 0;
+                const isBioassayVisual = isBioassays && idx === 0;
                 const isHosDuo = isPhysicochemical && idx === 2;
                 const methodGroupVisual = isMethodQualification
                   ? idx === 0
@@ -376,7 +352,8 @@ export default async function ServiceDetailPage({
                       ? HERO_METHOD_SLIDES[2]
                       : null
                   : null;
-                const hasSideVisual = isFirstVisual || methodGroupVisual !== null;
+                const hasSideVisual =
+                  isFirstVisual || isBioassayVisual || methodGroupVisual !== null;
                 return (
                   <div
                     key={group.heading}
@@ -391,7 +368,12 @@ export default async function ServiceDetailPage({
                     >
                       {isFirstVisual && (
                         <div className="md:col-span-5">
-                          <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[0]} />
+                          <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[2]} />
+                        </div>
+                      )}
+                      {isBioassayVisual && (
+                        <div className="md:col-span-5">
+                          <InstrumentFigure inst={HERO_BIOASSAY_SLIDES[2]} />
                         </div>
                       )}
                       {methodGroupVisual && (
@@ -418,7 +400,7 @@ export default async function ServiceDetailPage({
                     {isHosDuo && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                         <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[1]} />
-                        <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[2]} />
+                        <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[0]} />
                       </div>
                     )}
                   </div>
@@ -453,9 +435,15 @@ export default async function ServiceDetailPage({
                     <FlaskIcon className="w-4 h-4" />
                     Instrumentation &amp; Platforms
                   </div>
-                  <p className="text-sm sm:text-base font-medium text-[#111916] leading-relaxed">
-                    {service.instruments}
-                  </p>
+                  {isPhysicochemical ? (
+                    <h3 className="text-xl sm:text-2xl font-semibold text-[#111916]">
+                      AUC-based Structural Elucidation
+                    </h3>
+                  ) : (
+                    <p className="text-sm sm:text-base font-medium text-[#111916] leading-relaxed">
+                      {service.instruments}
+                    </p>
+                  )}
                 </div>
                 {isPhysicochemical && (
                   <div className="md:col-span-5">
@@ -484,170 +472,6 @@ export default async function ServiceDetailPage({
                 )}
               </div>
             </div>
-
-            {relatedAssays.length > 0 && (
-              <div className="space-y-4 pt-2">
-                <h3 className="text-xl font-semibold text-[#111916]">
-                  Linked Assay &amp; Capability Modules
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {relatedAssays.map((assay) => (
-                    <div
-                      key={assay.id}
-                      className="rounded-2xl border border-slate-200 bg-[#F6F8F7] p-5 space-y-2.5"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#00A862]">
-                          {assay.categoryLabel}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-[#111916]">
-                          {assay.techniqueCode}
-                        </span>
-                      </div>
-                      <h4 className="text-base font-semibold text-[#111916]">{assay.name}</h4>
-                      <p className="text-xs text-[#5A6560] leading-relaxed">{assay.summary}</p>
-                      <Link
-                        href={`/products?category=${assay.category}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#00A862] hover:text-[#00874E] pt-1"
-                      >
-                        Inspect in Assay Matrix
-                        <ArrowRightIcon className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Right Sticky Sidebar */}
-          <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
-            {isPhysicochemical ? (
-              <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[4]} />
-            ) : isMethodQualification ? (
-              <InstrumentFigure inst={HERO_METHOD_SLIDES[3]} />
-            ) : isStability ? (
-              <InstrumentFigure inst={HERO_STABILITY_SLIDES[0]} />
-            ) : isBiosimilarity ? (
-              <InstrumentFigure inst={HERO_BIOSIMILARITY_SLIDES[0]} />
-            ) : isRegulatory ? (
-              <InstrumentFigure inst={HERO_REGULATORY_SLIDES[0]} />
-            ) : isFermentation ? (
-              <InstrumentFigure inst={HERO_FERMENTATION_SLIDES[0]} />
-            ) : (
-              <div className="rounded-2xl border border-slate-200 bg-[#F6F8F7] p-2">
-                <Image
-                  src={SERVICE_IMAGES[service.imageKey]}
-                  alt={service.title}
-                  className="w-full h-52 object-cover rounded-xl"
-                />
-              </div>
-            )}
-
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00A862]">
-                <ShieldIcon className="w-4 h-4" />
-                Study Deliverables
-              </div>
-              <ul className="space-y-2.5 text-sm text-[#5A6560]">
-                {service.deliverables.map((del) => (
-                  <li key={del} className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#00A862] mt-2 shrink-0" />
-                    <span>{del}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3 shadow-xs">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#111916]">
-                Supported Modalities
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {service.modalities.map((mol) => (
-                  <Link
-                    key={mol}
-                    href={`/services?modality=${encodeURIComponent(mol)}`}
-                    className="px-3 py-1 rounded-full bg-[#F6F8F7] border border-slate-200 hover:border-[#00A862] text-xs font-medium text-[#111916] hover:text-[#00A862] transition-colors"
-                  >
-                    {mol}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-2xl bg-gradient-to-br from-[#054E31] to-[#086B43] text-white p-6 space-y-4">
-              <h3 className="text-lg font-semibold">Discuss This Service</h3>
-              <p className="text-xs text-emerald-50/85 leading-relaxed font-light">
-                Speak directly with our Electronic City Phase-1 leads ({SITE_CONFIG.phone}) for
-                study timelines and regulatory scope.
-              </p>
-              <div className="space-y-2.5">
-                <Link
-                  href={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-xl bg-[#00A862] hover:bg-[#00874E] text-white text-sm font-semibold transition-colors"
-                >
-                  Request Study Proposal
-                  <ArrowRightIcon className="w-4 h-4" />
-                </Link>
-                <a
-                  href={SITE_CONFIG.whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-xl border border-white/25 hover:bg-white/10 text-white text-sm font-semibold transition-colors"
-                >
-                  <PhoneIcon className="w-4 h-4 text-[#1CD276]" />
-                  WhatsApp Scientific Team
-                </a>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      {/* SIBLING SERVICES STRIP */}
-      <section className="py-14 bg-[#F6F8F7] border-t border-slate-200/80">
-        <div className="container-boxed space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#00A862]">
-                Continue Exploring
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#111916]">
-                Other Development Services
-              </h2>
-            </div>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#00A862] text-sm font-semibold text-[#111916] transition-colors"
-            >
-              Browse All 9 Services
-              <ArrowRightIcon className="w-4 h-4 text-[#00A862]" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {siblingServices.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/services/${other.slug}`}
-                className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#00A862] p-6 flex flex-col justify-between space-y-4 transition-all shadow-xs"
-              >
-                <div className="space-y-2">
-                  <span className="text-xs font-semibold text-[#00A862]">
-                    {other.divisionLabel}
-                  </span>
-                  <h3 className="text-lg font-semibold text-[#111916] group-hover:text-[#00A862] transition-colors">
-                    {other.title}
-                  </h3>
-                  <p className="text-xs text-[#5A6560] leading-relaxed">{other.shortDesc}</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00A862]">
-                  Open Service Page
-                  <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
