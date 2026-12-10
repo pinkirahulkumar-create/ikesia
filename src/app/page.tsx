@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import BiologicsHubAnimation from "@/components/BiologicsHubAnimation";
 import FaqAccordion from "@/components/FaqAccordion";
+import InstrumentCarouselClient from "@/components/InstrumentCarouselClient";
 import {
   ArrowRightIcon,
   FactoryIcon,
@@ -20,6 +21,7 @@ import {
   SITE_CONFIG,
   WHY_IKESIA,
 } from "@/data/siteData";
+import aboutLabImg from "../../public/images/about-lab.png";
 import characterizationImg from "../../public/images/characterization.png";
 import ikesiaFacilityImg from "../../public/images/ikesia-facility-entrance.jpg";
 
@@ -30,9 +32,15 @@ export default function HomePage() {
     <>
       {/* 1. HERO SECTION (Rich Jewel Emerald Gradient + Crisp Grid + 3 Quick Pillar Cards) */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-6 sm:py-9 lg:py-11">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:56px_100%]"
+        <InstrumentCarouselClient
+          slides={[
+            {
+              src: ikesiaFacilityImg,
+              name: "Ikesia Biologics Pvt. Ltd.",
+              tag: "Electronic City Phase-1 • Bengaluru",
+              objectPos: "object-center",
+            },
+          ]}
         />
         <div className="pointer-events-none absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#1CD276]/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 right-0 w-[28rem] h-[28rem] rounded-full bg-[#00A862]/20 blur-3xl" />
@@ -132,8 +140,8 @@ export default function HomePage() {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-2xl border border-slate-200 bg-[#F6F8F7] p-2">
                 <Image
-                  src={ikesiaFacilityImg}
-                  alt="Ikesia Biologics Pvt. Ltd. Electronic City Phase-1 Bengaluru facility entrance"
+                  src={aboutLabImg}
+                  alt="Ikesia Biologics analytical research and biotherapeutic laboratory"
                   priority
                   className="w-full h-52 object-cover rounded-xl"
                 />
