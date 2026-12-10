@@ -21,6 +21,8 @@ import {
 import aboutLabImg from "../../../../public/images/about-lab.png";
 import bioassaysImg from "../../../../public/images/bioassays.jpg";
 import characterizationImg from "../../../../public/images/characterization.png";
+import agilent1290UhplcImg from "../../../../public/images/instruments/agilent-1290-uhplc.jpg";
+import agilentInfinityLabHplcImg from "../../../../public/images/instruments/agilent-infinitylab-hplc.jpg";
 import haierBiomedicalImg from "../../../../public/images/instruments/haier-biomedical.png";
 import jascoFp8350Img from "../../../../public/images/instruments/jasco-fp8350.jpg";
 import jascoFtir4xImg from "../../../../public/images/instruments/jasco-ftir-4x.jpg";
@@ -28,6 +30,7 @@ import jascoJ815CdImg from "../../../../public/images/instruments/jasco-j815-cd.
 import optimaAucConsoleImg from "../../../../public/images/instruments/optima-auc-console.jpg";
 import optimaAucFrontImg from "../../../../public/images/instruments/optima-auc-front.jpg";
 import optimaAucImg from "../../../../public/images/instruments/optima-auc.jpg";
+import spectramaxId5Img from "../../../../public/images/instruments/spectramax-id5.jpg";
 import zetasizerAdvanceImg from "../../../../public/images/instruments/zetasizer-advance.jpg";
 import zetasizerTopImg from "../../../../public/images/instruments/zetasizer-top.jpg";
 
@@ -114,6 +117,33 @@ const HERO_BIOASSAY_SLIDES: readonly InstrumentSlide[] = [
   },
 ];
 
+const HERO_METHOD_SLIDES: readonly InstrumentSlide[] = [
+  {
+    src: agilent1290UhplcImg,
+    name: "Agilent 1290 Infinity II UHPLC",
+    tag: "UHPLC / HPLC System",
+    objectPos: "object-center",
+  },
+  {
+    src: agilentInfinityLabHplcImg,
+    name: "Agilent InfinityLab LC Suite",
+    tag: "Dual LC / Assist Hub",
+    objectPos: "object-center",
+  },
+  {
+    src: spectramaxId5Img,
+    name: "Molecular Devices SpectraMax iD5",
+    tag: "Multi-Mode Plate Reader",
+    objectPos: "object-center",
+  },
+  {
+    src: jascoFtir4xImg,
+    name: "JASCO FT/IR-4X",
+    tag: "FTIR Spectroscopy",
+    objectPos: "object-[center_65%]",
+  },
+];
+
 function InstrumentFigure({ inst }: { inst: InstrumentSlide }) {
   return (
     <div className="rounded-xl border border-slate-200/90 bg-white overflow-hidden shadow-xs">
@@ -174,6 +204,14 @@ export default async function ServiceDetailPage({
 
   const isPhysicochemical = service.slug === "physicochemical-characterization";
   const isBioassays = service.slug === "functional-bioassays";
+  const isMethodQualification = service.slug === "method-qualification";
+  const heroSlides = isPhysicochemical
+    ? HERO_INSTRUMENT_SLIDES
+    : isBioassays
+      ? HERO_BIOASSAY_SLIDES
+      : isMethodQualification
+        ? HERO_METHOD_SLIDES
+        : null;
   const relatedAssays = ASSAY_CAPABILITIES.filter((assay) =>
     service.relatedAssayIds.includes(assay.id)
   );
@@ -186,11 +224,8 @@ export default async function ServiceDetailPage({
     <div>
       {/* RICH JEWEL EMERALD HERO HEADER */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-8 sm:py-10">
-        {isPhysicochemical || isBioassays ? (
-          <InstrumentCarouselClient
-            slides={isPhysicochemical ? HERO_INSTRUMENT_SLIDES : HERO_BIOASSAY_SLIDES}
-            intervalMs={3500}
-          />
+        {heroSlides ? (
+          <InstrumentCarouselClient slides={heroSlides} intervalMs={3500} />
         ) : (
           <div
             aria-hidden="true"
@@ -254,6 +289,14 @@ export default async function ServiceDetailPage({
               {service.scopeGroups.map((group, idx) => {
                 const isFirstVisual = isPhysicochemical && idx === 0;
                 const isHosDuo = isPhysicochemical && idx === 2;
+                const methodGroupVisual = isMethodQualification
+                  ? idx === 0
+                    ? HERO_METHOD_SLIDES[0]
+                    : idx === 1
+                      ? HERO_METHOD_SLIDES[2]
+                      : null
+                  : null;
+                const hasSideVisual = isFirstVisual || methodGroupVisual !== null;
                 return (
                   <div
                     key={group.heading}
@@ -261,7 +304,7 @@ export default async function ServiceDetailPage({
                   >
                     <div
                       className={
-                        isFirstVisual
+                        hasSideVisual
                           ? "grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
                           : undefined
                       }
@@ -271,7 +314,12 @@ export default async function ServiceDetailPage({
                           <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[0]} />
                         </div>
                       )}
-                      <div className={isFirstVisual ? "md:col-span-7 space-y-4" : "space-y-4"}>
+                      {methodGroupVisual && (
+                        <div className="md:col-span-5">
+                          <InstrumentFigure inst={methodGroupVisual} />
+                        </div>
+                      )}
+                      <div className={hasSideVisual ? "md:col-span-7 space-y-4" : "space-y-4"}>
                         <h3 className="text-lg font-semibold text-[#111916]">{group.heading}</h3>
                         <ul className="space-y-3">
                           {group.points.map((point) => (
@@ -301,12 +349,18 @@ export default async function ServiceDetailPage({
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
               <div
                 className={
-                  isPhysicochemical
+                  isPhysicochemical || isMethodQualification
                     ? "grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
                     : "space-y-3"
                 }
               >
-                <div className={isPhysicochemical ? "md:col-span-7 space-y-3" : "space-y-3"}>
+                <div
+                  className={
+                    isPhysicochemical || isMethodQualification
+                      ? "md:col-span-7 space-y-3"
+                      : "space-y-3"
+                  }
+                >
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00A862]">
                     <FlaskIcon className="w-4 h-4" />
                     Instrumentation &amp; Platforms
@@ -318,6 +372,11 @@ export default async function ServiceDetailPage({
                 {isPhysicochemical && (
                   <div className="md:col-span-5">
                     <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[3]} />
+                  </div>
+                )}
+                {isMethodQualification && (
+                  <div className="md:col-span-5">
+                    <InstrumentFigure inst={HERO_METHOD_SLIDES[1]} />
                   </div>
                 )}
               </div>
@@ -362,6 +421,8 @@ export default async function ServiceDetailPage({
           <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
             {isPhysicochemical ? (
               <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[4]} />
+            ) : isMethodQualification ? (
+              <InstrumentFigure inst={HERO_METHOD_SLIDES[3]} />
             ) : (
               <div className="rounded-2xl border border-slate-200 bg-[#F6F8F7] p-2">
                 <Image
