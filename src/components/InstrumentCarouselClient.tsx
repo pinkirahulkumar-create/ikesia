@@ -15,9 +15,11 @@ export interface InstrumentSlide {
 export default function InstrumentCarouselClient({
   slides,
   intervalMs = 3500,
+  overlayClass = "bg-gradient-to-r from-[#043622]/72 via-[#054E31]/48 to-[#065938]/22",
 }: {
   slides: readonly InstrumentSlide[];
   intervalMs?: number;
+  overlayClass?: string;
 }) {
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -59,7 +61,7 @@ export default function InstrumentCarouselClient({
             </div>
           ))}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#043622]/72 via-[#054E31]/48 to-[#065938]/22" />
+        <div className={`absolute inset-0 ${overlayClass}`} />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:56px_100%]" />
       </div>
 

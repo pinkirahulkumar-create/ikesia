@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import CareerFormClient from "@/components/CareerFormClient";
 import { MailIcon, MapPinIcon } from "@/components/Icons";
 import { SITE_CONFIG } from "@/data/siteData";
+import careersBannerImg from "../../../public/images/careers-banner.jpg";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -12,23 +14,14 @@ export const metadata: Metadata = {
 export default function CareersPage() {
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-7 sm:py-9">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:56px_100%]"
-        />
-        <div className="container-boxed relative z-10 space-y-3 max-w-3xl">
-          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#1CD276]">
-            Careers at Ikesia Biologics
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-bold leading-tight">
-            Build your scientific career in{" "}
-            <span className="text-[#1CD276]">biotherapeutics</span> R&amp;D
-          </h1>
-          <p className="text-sm sm:text-base text-emerald-50/90 leading-relaxed font-light">
-            Located at Electronic City Phase-1, Bengaluru, our team advances analytical
-            characterization, bioassays, fermentation upscaling, and biosimilar comparability.
-          </p>
+      <section className="bg-white border-b border-slate-200/80">
+        <div className="w-full overflow-hidden">
+          <Image
+            src={careersBannerImg}
+            alt="Careers at Ikesia Biologics — Be Part of Something Innovative"
+            priority
+            className="w-full h-auto object-cover"
+          />
         </div>
       </section>
 

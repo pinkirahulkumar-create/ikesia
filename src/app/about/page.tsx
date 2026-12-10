@@ -7,7 +7,6 @@ import {
   FactoryIcon,
   FlaskIcon,
   LeafIcon,
-  MapPinIcon,
   ShieldIcon,
 } from "@/components/Icons";
 import { CAPABILITIES, SITE_CONFIG } from "@/data/siteData";
@@ -127,7 +126,7 @@ export default function AboutPage() {
           dossier supply.
         </p>
 
-        <div className="max-w-3xl mx-auto pt-2 space-y-3">
+        <div className="max-w-3xl mx-auto pt-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-xs">
             <Image
               src={aboutLabImg}
@@ -136,10 +135,6 @@ export default function AboutPage() {
               className="w-full h-64 sm:h-80 rounded-xl object-cover"
             />
           </div>
-          <p className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[#111916]">
-            <MapPinIcon className="w-4 h-4 text-[#00A862] shrink-0" />
-            <span>{SITE_CONFIG.headOffice.address}</span>
-          </p>
         </div>
       </section>
 

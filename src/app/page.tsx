@@ -33,6 +33,7 @@ export default function HomePage() {
       {/* 1. HERO SECTION (Rich Jewel Emerald Gradient + Crisp Grid + 3 Quick Pillar Cards) */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-6 sm:py-9 lg:py-11">
         <InstrumentCarouselClient
+          overlayClass="bg-gradient-to-r from-[#043622]/60 via-[#054E31]/25 to-transparent"
           slides={[
             {
               src: ikesiaFacilityImg,
