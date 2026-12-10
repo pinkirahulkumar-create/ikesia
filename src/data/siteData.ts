@@ -772,53 +772,6 @@ export const SERVICE_CATALOG: ServiceCatalogEntry[] = [
     imageKey: "characterization",
   },
   {
-    slug: "reference-standard",
-    indexLabel: "06",
-    division: "biosimilarity-stability",
-    divisionLabel: "Biosimilarity & Stability",
-    badge: "Comparability Baseline",
-    tagCode: "RSC / HOS",
-    techniqueCode: "LC-MS",
-    techniqueLabel: "Innovator & Biosimilar Qualification",
-    title: "Reference Standard Qualification",
-    shortDesc: "Purity, potency, extinction coefficient, HOS & compendial baselines",
-    description:
-      "Comprehensive characterization and qualification of both innovator and biosimilar reference standards for purity, potency, identity, biophysical higher-order structure, and stability.",
-    instruments:
-      "LC-MS/MS MAM, DSC, FTIR, CD, AUC, DLS, SEC-MALS, Fluorescence, cIEF, Osmolality & Particulate",
-    modalities: [
-      "mAb",
-      "Bispecific mAbs",
-      "Hormones",
-      "Insulins",
-      "Fusion Protein",
-      "Glycoprotein",
-    ],
-    deliverables: [
-      "Primary structure, MAM peptide mapping, glycoforms & extinction coefficient dossier",
-      "Biophysical HOS dataset (DSC, FTIR, CD, AUC, DLS, SEC-MALS & fluorescence)",
-      "cIEF charge profile plus pH, colour, clarity, osmolality & particulate qualification",
-    ],
-    scopeGroups: [
-      {
-        heading: "Identity, Extinction Coefficient & PTMs",
-        points: [
-          "Primary sequence, intact/subunit mass, peptide mapping & LC-MS/MS MAM",
-          "Experimental extinction coefficient determination and glycan structural confirmation",
-        ],
-      },
-      {
-        heading: "Biophysical HOS & Compendial Checks",
-        points: [
-          "Orthogonal DSC, FTIR, CD, NMR, AUC, DLS, SEC-MALS, and fluorescence spectroscopy",
-          "cIEF charge heterogeneity, cellular potency, pH, colour, clarity, osmolality & particulate matter",
-        ],
-      },
-    ],
-    relatedAssayIds: ["biosimilarity-rsc", "hos-biophysical"],
-    imageKey: "characterization",
-  },
-  {
     slug: "biosimilarity",
     indexLabel: "07",
     division: "biosimilarity-stability",

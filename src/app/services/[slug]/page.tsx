@@ -15,9 +15,7 @@ import {
   SERVICE_CATALOG,
   SITE_CONFIG,
 } from "@/data/siteData";
-import bioassaysImg from "../../../../public/images/bioassays.jpg";
 import characterizationImg from "../../../../public/images/characterization.png";
-import agilent1290UhplcImg from "../../../../public/images/instruments/agilent-1290-uhplc.jpg";
 import agilentInfinityLabHplcImg from "../../../../public/images/instruments/agilent-infinitylab-hplc.jpg";
 import agilentLcmsQtofImg from "../../../../public/images/instruments/agilent-lcms-qtof.jpg";
 import cytivaAktaStartImg from "../../../../public/images/instruments/cytiva-akta-start.jpg";
@@ -100,21 +98,9 @@ const HERO_BIOASSAY_SLIDES: readonly InstrumentSlide[] = [
     bgClass: "bg-[#03140D]",
     objectPos: "object-center",
   },
-  {
-    src: bioassaysImg,
-    name: "Immunogenicity & Cellular Potency",
-    tag: "ADCC • CDC • Cell Assays",
-    objectPos: "object-center",
-  },
 ];
 
 const HERO_METHOD_SLIDES: readonly InstrumentSlide[] = [
-  {
-    src: agilent1290UhplcImg,
-    name: "Agilent 1290 Infinity II UHPLC",
-    tag: "UHPLC / HPLC System",
-    objectPos: "object-center",
-  },
   {
     src: agilentInfinityLabHplcImg,
     name: "Agilent InfinityLab LC Suite",
@@ -279,7 +265,7 @@ export default async function ServiceDetailPage({
   return (
     <div>
       {/* RICH JEWEL EMERALD HERO HEADER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-8 sm:py-10">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-12 sm:py-16">
         {heroSlides && <InstrumentCarouselClient slides={heroSlides} intervalMs={3500} />}
         <div className="container-boxed relative z-10">
           <div className="max-w-3xl space-y-4">
@@ -343,7 +329,7 @@ export default async function ServiceDetailPage({
                   ? idx === 0
                     ? HERO_METHOD_SLIDES[0]
                     : idx === 1
-                      ? HERO_METHOD_SLIDES[2]
+                      ? HERO_METHOD_SLIDES[1]
                       : null
                   : null;
                 const hasSideVisual =
@@ -367,7 +353,7 @@ export default async function ServiceDetailPage({
                       )}
                       {isBioassayVisual && (
                         <div className="md:col-span-5">
-                          <InstrumentFigure inst={HERO_BIOASSAY_SLIDES[2]} />
+                          <InstrumentFigure inst={HERO_BIOASSAY_SLIDES[0]} />
                         </div>
                       )}
                       {methodGroupVisual && (
@@ -464,7 +450,7 @@ export default async function ServiceDetailPage({
                 )}
                 {isMethodQualification && (
                   <div className="md:col-span-5">
-                    <InstrumentFigure inst={HERO_METHOD_SLIDES[1]} />
+                    <InstrumentFigure inst={HERO_METHOD_SLIDES[2]} />
                   </div>
                 )}
                 {isBiosimilarity && (
