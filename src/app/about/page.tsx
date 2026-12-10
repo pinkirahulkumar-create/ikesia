@@ -9,7 +9,7 @@ import {
   LeafIcon,
   ShieldIcon,
 } from "@/components/Icons";
-import { CAPABILITIES, SITE_CONFIG } from "@/data/siteData";
+import { SITE_CONFIG } from "@/data/siteData";
 import aboutLabImg from "../../../public/images/about-lab.png";
 import drSawrajImg from "../../../public/images/dr-sawraj-singh.jpg";
 import rekhaImg from "../../../public/images/rekha.jpg";
@@ -119,11 +119,11 @@ export default function AboutPage() {
         </div>
 
         <p className="text-base sm:text-lg text-[#5A6560] leading-relaxed font-normal">
-          {SITE_CONFIG.description} Operating from Electronic City, Phase-1 in Bengaluru, our
-          practitioners combine mass spectrometry, biophysical higher-order structure, cell-based
-          potency assays, and bioprocess upscaling alongside our in-house biosimilar and novel
-          antibody programs—supporting partners from early clone selection through commercial
-          dossier supply.
+          At Ikesia, our aim is to provide world class services with cutting edge technologies and
+          brilliant analytical skillset. Ikesia Biologics is situated at Biotech hub of India,
+          Bangalore. We provide services in characterization of large and small molecules. Ikesia
+          Biologics is developing in-house biosimilar and novel antibodies. We have extensive
+          experience in biologics characterization, fermentation upscaling and downstream.
         </p>
 
         <div className="max-w-3xl mx-auto pt-2">
@@ -167,52 +167,6 @@ export default function AboutPage() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* 4. WHAT WE DO — SERVICES & CAPABILITIES (QUARTER-CIRCLE CORNER BLOOM CARDS) */}
-      <section className="container-boxed mb-14">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold text-[#111916] mb-4">
-            What We Do &ndash; Core Capabilities
-          </h2>
-          <div className="w-24 h-1 bg-[#00A862] mx-auto rounded-full" />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CAPABILITIES.map((cap, idx) => (
-            <Link
-              key={cap.title}
-              href={cap.href}
-              className="bg-white p-7 sm:p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md hover:border-[#00A862] transition-all relative overflow-hidden group flex flex-col justify-between space-y-5"
-            >
-              <div
-                aria-hidden="true"
-                className={`absolute top-0 right-0 w-24 h-24 ${CAPABILITY_ACCENTS[idx % CAPABILITY_ACCENTS.length]} rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110`}
-              />
-              <div className="relative z-10 space-y-2.5">
-                <span className="text-xs font-semibold text-[#00A862]">0{idx + 1}</span>
-                <h3 className="text-lg font-bold text-[#111916] group-hover:text-[#00A862] transition-colors">
-                  {cap.title}
-                </h3>
-                <p className="text-sm text-[#5A6560] leading-relaxed">{cap.description}</p>
-              </div>
-              <span className="relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold text-[#00A862]">
-                Explore Service
-                <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        <div className="text-center pt-8">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00A862] hover:bg-[#00874E] text-white text-sm font-semibold transition-colors shadow-xs"
-          >
-            View All 9 Development Services
-            <ArrowRightIcon className="w-4 h-4" />
-          </Link>
         </div>
       </section>
 
