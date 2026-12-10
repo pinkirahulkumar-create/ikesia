@@ -33,6 +33,7 @@ const nextConfig: NextConfig = isStaticExport
       turbopack: turbopackConfig,
     }
   : {
+      allowedDevOrigins: ["192.168.29.118"],
       cacheComponents: true,
       partialPrefetching: true,
       env: {

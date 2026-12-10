@@ -20,8 +20,8 @@ import {
   SITE_CONFIG,
   WHY_IKESIA,
 } from "@/data/siteData";
-import aboutLabImg from "../../public/images/about-lab.png";
 import characterizationImg from "../../public/images/characterization.png";
+import ikesiaFacilityImg from "../../public/images/ikesia-facility-entrance.jpg";
 
 const CAPABILITY_ICONS = [FlaskIcon, LeafIcon, FactoryIcon, ShieldIcon];
 
@@ -132,8 +132,8 @@ export default function HomePage() {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-2xl border border-slate-200 bg-[#F6F8F7] p-2">
                 <Image
-                  src={aboutLabImg}
-                  alt="Ikesia Biologics analytical research and biotherapeutic laboratory"
+                  src={ikesiaFacilityImg}
+                  alt="Ikesia Biologics Pvt. Ltd. Electronic City Phase-1 Bengaluru facility entrance"
                   priority
                   className="w-full h-52 object-cover rounded-xl"
                 />

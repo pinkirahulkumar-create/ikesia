@@ -168,8 +168,9 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
-          className="lg:hidden p-2.5 rounded-lg border border-slate-200 text-[#111916] hover:bg-[#F6F8F7] touch-manipulation"
+          className="lg:hidden relative z-20 shrink-0 p-2.5 rounded-lg border border-slate-200 text-[#111916] hover:bg-[#F6F8F7] cursor-pointer touch-manipulation"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             {mobileOpen ? (

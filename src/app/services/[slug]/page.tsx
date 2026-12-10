@@ -23,14 +23,22 @@ import bioassaysImg from "../../../../public/images/bioassays.jpg";
 import characterizationImg from "../../../../public/images/characterization.png";
 import agilent1290UhplcImg from "../../../../public/images/instruments/agilent-1290-uhplc.jpg";
 import agilentInfinityLabHplcImg from "../../../../public/images/instruments/agilent-infinitylab-hplc.jpg";
+import cytivaAktaStartImg from "../../../../public/images/instruments/cytiva-akta-start.jpg";
+import cytivaBiacore1kImg from "../../../../public/images/instruments/cytiva-biacore-1k.jpg";
 import haierBiomedicalImg from "../../../../public/images/instruments/haier-biomedical.png";
+import ikaHabitatBioreactorImg from "../../../../public/images/instruments/ika-habitat-bioreactor.jpg";
+import ikaHabitatControlImg from "../../../../public/images/instruments/ika-habitat-control.jpg";
 import jascoFp8350Img from "../../../../public/images/instruments/jasco-fp8350.jpg";
 import jascoFtir4xImg from "../../../../public/images/instruments/jasco-ftir-4x.jpg";
 import jascoJ815CdImg from "../../../../public/images/instruments/jasco-j815-cd.jpg";
 import optimaAucConsoleImg from "../../../../public/images/instruments/optima-auc-console.jpg";
 import optimaAucFrontImg from "../../../../public/images/instruments/optima-auc-front.jpg";
 import optimaAucImg from "../../../../public/images/instruments/optima-auc.jpg";
+import regulatoryComplianceIchImg from "../../../../public/images/instruments/regulatory-compliance-ich.jpg";
+import regulatoryDossierReviewImg from "../../../../public/images/instruments/regulatory-dossier-review.jpg";
 import spectramaxId5Img from "../../../../public/images/instruments/spectramax-id5.jpg";
+import stabilityChambersSuiteImg from "../../../../public/images/instruments/stability-chambers-suite.jpg";
+import watersArcWyattMalsImg from "../../../../public/images/instruments/waters-arc-wyatt-mals.jpg";
 import zetasizerAdvanceImg from "../../../../public/images/instruments/zetasizer-advance.jpg";
 import zetasizerTopImg from "../../../../public/images/instruments/zetasizer-top.jpg";
 
@@ -144,6 +152,66 @@ const HERO_METHOD_SLIDES: readonly InstrumentSlide[] = [
   },
 ];
 
+const HERO_STABILITY_SLIDES: readonly InstrumentSlide[] = [
+  {
+    src: stabilityChambersSuiteImg,
+    name: "Haier Biomedical ULT Freezers & Stability Chambers",
+    tag: "ICH Stability & Cryo Suite",
+    objectPos: "object-center",
+  },
+];
+
+const HERO_BIOSIMILARITY_SLIDES: readonly InstrumentSlide[] = [
+  {
+    src: cytivaBiacore1kImg,
+    name: "Cytiva Biacore 1K",
+    tag: "SPR Binding Kinetics",
+    objectPos: "object-center",
+  },
+  {
+    src: watersArcWyattMalsImg,
+    name: "Waters Arc HPLC + Wyatt MALS/dRI",
+    tag: "SEC-MALS & Chromatography",
+    objectPos: "object-center",
+  },
+];
+
+const HERO_REGULATORY_SLIDES: readonly InstrumentSlide[] = [
+  {
+    src: regulatoryDossierReviewImg,
+    name: "Regulatory Dossier & CTD Review",
+    tag: "ICH & Submission Support",
+    objectPos: "object-center",
+  },
+  {
+    src: regulatoryComplianceIchImg,
+    name: "Regulatory Affairs & Compliance",
+    tag: "Quality Documentation & ICH",
+    objectPos: "object-center",
+  },
+];
+
+const HERO_FERMENTATION_SLIDES: readonly InstrumentSlide[] = [
+  {
+    src: ikaHabitatBioreactorImg,
+    name: "IKA HABITAT Bioreactor & HRC 2 Control",
+    tag: "Upstream Fermentation Bioreactor",
+    objectPos: "object-center",
+  },
+  {
+    src: ikaHabitatControlImg,
+    name: "IKA HABITAT Research Control System",
+    tag: "Fed-Batch & Process Control",
+    objectPos: "object-center",
+  },
+  {
+    src: cytivaAktaStartImg,
+    name: "Cytiva ÄKTA start + Frac30",
+    tag: "Downstream Protein Purification",
+    objectPos: "object-center",
+  },
+];
+
 function InstrumentFigure({ inst }: { inst: InstrumentSlide }) {
   return (
     <div className="rounded-xl border border-slate-200/90 bg-white overflow-hidden shadow-xs">
@@ -205,13 +273,25 @@ export default async function ServiceDetailPage({
   const isPhysicochemical = service.slug === "physicochemical-characterization";
   const isBioassays = service.slug === "functional-bioassays";
   const isMethodQualification = service.slug === "method-qualification";
+  const isStability = service.slug === "stability";
+  const isBiosimilarity = service.slug === "biosimilarity";
+  const isRegulatory = service.slug === "regulatory";
+  const isFermentation = service.slug === "fermentation";
   const heroSlides = isPhysicochemical
     ? HERO_INSTRUMENT_SLIDES
     : isBioassays
       ? HERO_BIOASSAY_SLIDES
       : isMethodQualification
         ? HERO_METHOD_SLIDES
-        : null;
+        : isStability
+          ? HERO_STABILITY_SLIDES
+          : isBiosimilarity
+            ? HERO_BIOSIMILARITY_SLIDES
+            : isRegulatory
+              ? HERO_REGULATORY_SLIDES
+              : isFermentation
+                ? HERO_FERMENTATION_SLIDES
+                : null;
   const relatedAssays = ASSAY_CAPABILITIES.filter((assay) =>
     service.relatedAssayIds.includes(assay.id)
   );
@@ -349,14 +429,22 @@ export default async function ServiceDetailPage({
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
               <div
                 className={
-                  isPhysicochemical || isMethodQualification
+                  isPhysicochemical ||
+                  isMethodQualification ||
+                  isBiosimilarity ||
+                  isRegulatory ||
+                  isFermentation
                     ? "grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
                     : "space-y-3"
                 }
               >
                 <div
                   className={
-                    isPhysicochemical || isMethodQualification
+                    isPhysicochemical ||
+                    isMethodQualification ||
+                    isBiosimilarity ||
+                    isRegulatory ||
+                    isFermentation
                       ? "md:col-span-7 space-y-3"
                       : "space-y-3"
                   }
@@ -377,6 +465,21 @@ export default async function ServiceDetailPage({
                 {isMethodQualification && (
                   <div className="md:col-span-5">
                     <InstrumentFigure inst={HERO_METHOD_SLIDES[1]} />
+                  </div>
+                )}
+                {isBiosimilarity && (
+                  <div className="md:col-span-5">
+                    <InstrumentFigure inst={HERO_BIOSIMILARITY_SLIDES[1]} />
+                  </div>
+                )}
+                {isRegulatory && (
+                  <div className="md:col-span-5">
+                    <InstrumentFigure inst={HERO_REGULATORY_SLIDES[1]} />
+                  </div>
+                )}
+                {isFermentation && (
+                  <div className="md:col-span-5">
+                    <InstrumentFigure inst={HERO_FERMENTATION_SLIDES[2]} />
                   </div>
                 )}
               </div>
@@ -423,6 +526,14 @@ export default async function ServiceDetailPage({
               <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[4]} />
             ) : isMethodQualification ? (
               <InstrumentFigure inst={HERO_METHOD_SLIDES[3]} />
+            ) : isStability ? (
+              <InstrumentFigure inst={HERO_STABILITY_SLIDES[0]} />
+            ) : isBiosimilarity ? (
+              <InstrumentFigure inst={HERO_BIOSIMILARITY_SLIDES[0]} />
+            ) : isRegulatory ? (
+              <InstrumentFigure inst={HERO_REGULATORY_SLIDES[0]} />
+            ) : isFermentation ? (
+              <InstrumentFigure inst={HERO_FERMENTATION_SLIDES[0]} />
             ) : (
               <div className="rounded-2xl border border-slate-200 bg-[#F6F8F7] p-2">
                 <Image
