@@ -19,6 +19,7 @@ import bioassaysImg from "../../../../public/images/bioassays.jpg";
 import characterizationImg from "../../../../public/images/characterization.png";
 import agilent1290UhplcImg from "../../../../public/images/instruments/agilent-1290-uhplc.jpg";
 import agilentInfinityLabHplcImg from "../../../../public/images/instruments/agilent-infinitylab-hplc.jpg";
+import agilentLcmsQtofImg from "../../../../public/images/instruments/agilent-lcms-qtof.jpg";
 import cytivaAktaStartImg from "../../../../public/images/instruments/cytiva-akta-start.jpg";
 import cytivaBiacore1kImg from "../../../../public/images/instruments/cytiva-biacore-1k.jpg";
 import haierBiomedicalImg from "../../../../public/images/instruments/haier-biomedical.png";
@@ -35,7 +36,6 @@ import regulatoryDossierReviewImg from "../../../../public/images/instruments/re
 import spectramaxId5Img from "../../../../public/images/instruments/spectramax-id5.jpg";
 import stabilityChambersSuiteImg from "../../../../public/images/instruments/stability-chambers-suite.jpg";
 import watersArcWyattMalsImg from "../../../../public/images/instruments/waters-arc-wyatt-mals.jpg";
-import zetasizerAdvanceImg from "../../../../public/images/instruments/zetasizer-advance.jpg";
 
 const HERO_INSTRUMENT_SLIDES: readonly InstrumentSlide[] = [
   {
@@ -45,10 +45,10 @@ const HERO_INSTRUMENT_SLIDES: readonly InstrumentSlide[] = [
     objectPos: "object-center",
   },
   {
-    src: zetasizerAdvanceImg,
-    name: "Malvern Zetasizer Advance",
-    tag: "DLS / Light Scattering",
-    objectPos: "object-[center_65%]",
+    src: agilentLcmsQtofImg,
+    name: "Agilent LC-MS/MS Q-TOF",
+    tag: "LC-MS / Mass Spectrometry",
+    objectPos: "object-center",
   },
 ];
 
@@ -280,14 +280,7 @@ export default async function ServiceDetailPage({
     <div>
       {/* RICH JEWEL EMERALD HERO HEADER */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-8 sm:py-10">
-        {heroSlides ? (
-          <InstrumentCarouselClient slides={heroSlides} intervalMs={3500} />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:56px_100%]"
-          />
-        )}
+        {heroSlides && <InstrumentCarouselClient slides={heroSlides} intervalMs={3500} />}
         <div className="container-boxed relative z-10">
           <div className="max-w-3xl space-y-4">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -342,6 +335,7 @@ export default async function ServiceDetailPage({
 
             <div className="space-y-5">
               {service.scopeGroups.map((group, idx) => {
+                if (isPhysicochemical && idx === 1) return null;
                 const isFirstVisual = isPhysicochemical && idx === 0;
                 const isBioassayVisual = isBioassays && idx === 0;
                 const isHosDuo = isPhysicochemical && idx === 2;
@@ -394,6 +388,24 @@ export default async function ServiceDetailPage({
                             </li>
                           ))}
                         </ul>
+                        {isFirstVisual && service.scopeGroups[1] && (
+                          <div className="pt-4 border-t border-slate-200/80 space-y-4">
+                            <h3 className="text-lg font-semibold text-[#111916]">
+                              {service.scopeGroups[1].heading}
+                            </h3>
+                            <ul className="space-y-3">
+                              {service.scopeGroups[1].points.map((point) => (
+                                <li
+                                  key={point}
+                                  className="flex items-start gap-3 text-sm text-[#111916] leading-relaxed"
+                                >
+                                  <CheckCircleIcon className="w-5 h-5 text-[#00A862] shrink-0 mt-0.5" />
+                                  <span>{point}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                       </div>
                     </div>
 
