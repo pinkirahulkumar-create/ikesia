@@ -240,7 +240,7 @@ function ServicesExplorerInner({
       <section className="py-10 lg:py-14 bg-white">
         <div className="container-catalog grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Clean Sticky Left Filter Card */}
-          <aside className="lg:col-span-3 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 lg:sticky lg:top-28 space-y-5">
+          <aside className="lg:col-span-3 bg-[#F6F8F7] rounded-2xl border border-slate-200/90 shadow-sm p-6 lg:sticky lg:top-28 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="text-lg font-semibold text-[#00A862]">Filters</h2>
               {hasActiveFilters && (
@@ -450,7 +450,7 @@ function ServicesExplorerInner({
                   <Link
                     key={service.slug}
                     href={`/services/${service.slug}`}
-                    className="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#00A862] shadow-xs hover:shadow-md transition-all p-6 flex flex-col justify-between space-y-5"
+                    className="group bg-[#F6F8F7] rounded-2xl border border-slate-200/90 hover:border-[#00A862] shadow-xs hover:shadow-md transition-all p-6 flex flex-col justify-between space-y-5"
                   >
                     {/* Top Clean Badges Row */}
                     <div className="space-y-4">
@@ -477,7 +477,7 @@ function ServicesExplorerInner({
                         {service.scopeGroups.slice(0, 2).map((grp) => (
                           <span
                             key={grp.heading}
-                            className="px-2.5 py-1 rounded-md bg-[#F6F8F7] border border-slate-200/60 text-[11px] font-medium text-[#111916]"
+                            className="px-2.5 py-1 rounded-md bg-white border border-slate-200/60 text-[11px] font-medium text-[#111916]"
                           >
                             {grp.heading}
                           </span>
@@ -504,7 +504,7 @@ function ServicesExplorerInner({
                   <Link
                     key={service.slug}
                     href={`/services/${service.slug}`}
-                    className="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#00A862] shadow-xs hover:shadow-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-all"
+                    className="group bg-[#F6F8F7] rounded-2xl border border-slate-200/90 hover:border-[#00A862] shadow-xs hover:shadow-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-all"
                   >
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">

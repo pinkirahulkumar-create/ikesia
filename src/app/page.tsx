@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRightIcon,
@@ -8,7 +9,8 @@ import {
   PhoneIcon,
   ShieldIcon,
 } from "@/components/Icons";
-import { CAPABILITIES, PORTFOLIO_CATEGORIES, SITE_CONFIG } from "@/data/siteData";
+import { CAPABILITIES, SITE_CONFIG } from "@/data/siteData";
+import agilentLcmsQtofImg from "../../public/images/instruments/agilent-lcms-qtof.jpg";
 
 const CAPABILITY_ICONS = [FlaskIcon, LeafIcon, FactoryIcon, ShieldIcon];
 
@@ -55,31 +57,15 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 space-y-3 sm:space-y-3.5">
-            {PORTFOLIO_CATEGORIES.map((cat, idx) => (
-              <Link
-                key={cat.slug}
-                href={`/products?category=${cat.slug}`}
-                className="group block rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 hover:border-[#1CD276]/70 p-4 sm:p-5 transition-all backdrop-blur-sm"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <span className="text-xs font-semibold text-[#1CD276]">
-                      0{idx + 1} • {cat.badge}
-                    </span>
-                    <h2 className="text-lg font-semibold text-white group-hover:text-[#1CD276] transition-colors">
-                      {cat.title}
-                    </h2>
-                    <p className="text-xs text-emerald-50/85 leading-relaxed font-light">
-                      {cat.subtitle}
-                    </p>
-                  </div>
-                  <div className="w-9 h-9 rounded-xl bg-white/10 group-hover:bg-[#00A862] text-[#1CD276] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
-                    <ArrowRightIcon className="w-4 h-4" />
-                  </div>
-                </div>
-              </Link>
-            ))}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-white/20 bg-white/10 p-2 shadow-2xl backdrop-blur-xs">
+              <Image
+                src={agilentLcmsQtofImg}
+                alt="Agilent LC-MS/MS Q-TOF analytical laboratory system at Ikesia Biologics"
+                priority
+                className="w-full h-64 sm:h-80 object-cover rounded-xl"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -94,7 +80,7 @@ export default function HomePage() {
                 <Link
                   key={cap.title}
                   href={cap.href}
-                  className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#00A862] hover:shadow-md p-5 sm:p-6 flex flex-col justify-between space-y-4 transition-all shadow-xs"
+                  className="group rounded-2xl bg-[#F6F8F7] border border-slate-200/90 hover:border-[#00A862] hover:shadow-md p-5 sm:p-6 flex flex-col justify-between space-y-4 transition-all shadow-xs"
                 >
                   <div className="space-y-3 sm:space-y-4">
                     <div className="flex items-center justify-between">

@@ -15,7 +15,7 @@ export interface InstrumentSlide {
 export default function InstrumentCarouselClient({
   slides,
   intervalMs = 3500,
-  overlayClass = "bg-gradient-to-r from-[#043622]/55 via-[#054E31]/28 to-transparent",
+  overlayClass = "bg-gradient-to-r from-slate-950/70 via-slate-900/35 to-transparent",
 }: {
   slides: readonly InstrumentSlide[];
   intervalMs?: number;
@@ -48,14 +48,14 @@ export default function InstrumentCarouselClient({
           {slides.map((slide) => (
             <div
               key={slide.name + slide.tag}
-              className={`relative h-full w-full shrink-0 ${slide.bgClass ?? ""}`}
+              className={`relative h-full w-full shrink-0 ${slide.bgClass ?? "bg-slate-950"}`}
             >
               <Image
                 src={slide.src}
                 alt={slide.name}
                 priority
                 className={`h-full w-full ${
-                  slide.fit === "contain" ? "object-contain" : "object-cover"
+                  slide.fit === "cover" ? "object-cover" : "object-contain"
                 } ${slide.objectPos ?? "object-center"}`}
               />
             </div>

@@ -146,7 +146,7 @@ export default function CareerFormClient() {
     const isServerSent = statusMode === "sent";
 
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 text-center shadow-sm space-y-5">
+      <div className="rounded-2xl border border-slate-200 bg-[#F6F8F7] p-6 sm:p-8 text-center shadow-sm space-y-5">
         <div className="w-12 h-12 rounded-full bg-[#ECFDF5] text-[#00A862] flex items-center justify-center mx-auto">
           <CheckCircleIcon className="w-7 h-7" />
         </div>
@@ -206,7 +206,7 @@ export default function CareerFormClient() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-5"
+      className="bg-[#F6F8F7] rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-5"
     >
       <div>
         <h2 className="text-2xl font-semibold text-[#111916]">Submit Your Application &amp; CV</h2>

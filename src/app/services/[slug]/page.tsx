@@ -265,7 +265,7 @@ export default async function ServiceDetailPage({
   return (
     <div>
       {/* RICH JEWEL EMERALD HERO HEADER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-12 sm:py-16">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white min-h-[480px] sm:min-h-[560px] lg:min-h-[600px] flex items-center py-16 sm:py-24">
         {heroSlides && <InstrumentCarouselClient slides={heroSlides} intervalMs={3500} />}
         <div className="container-boxed relative z-10">
           <div className="max-w-3xl space-y-4">
@@ -309,16 +309,6 @@ export default async function ServiceDetailPage({
       <section className="py-16 bg-white">
         <div className="container-boxed">
           <div className="max-w-5xl space-y-8">
-            <div className="space-y-2">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#ECFDF5] border border-emerald-200/70 text-xs font-semibold text-[#00A862]">
-                Detailed Technical Scope
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#111916]">
-                Methods, <span className="text-[#00A862]">Workflows</span> &amp; Analytical
-                Parameters
-              </h2>
-            </div>
-
             <div className="space-y-5">
               {service.scopeGroups.map((group, idx) => {
                 if (isPhysicochemical && idx === 1) return null;

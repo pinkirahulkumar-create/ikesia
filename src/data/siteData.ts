@@ -129,7 +129,7 @@ export const SITE_CONFIG = {
       bio: "Expert in fermentation and protein purification. Before founding Ikesia Biologics to advance biological molecules and CRO services, he co-founded Iosynth Labs Pvt. Ltd. in 2016 specializing in small molecules.",
     },
     {
-      name: "Rekha",
+      name: "Rekha Nagpal",
       role: "Executive Director & Co-Founder, Ikesia Biologics Pvt. Ltd.",
       credentials: "Graduate — IIT Delhi (IITD) & IIT Bombay (IITB)",
       experience: "Ex-Dr. Reddy's Laboratories & Biocon Biologics (10+ Years)",

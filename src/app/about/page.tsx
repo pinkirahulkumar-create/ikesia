@@ -3,8 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRightIcon,
-  CheckCircleIcon,
-  FactoryIcon,
   FlaskIcon,
   LeafIcon,
   ShieldIcon,
@@ -46,40 +44,6 @@ const MISSION_VISION_VALUES = [
     hoverBorder: "hover:border-[#00874E]",
     title: "Core Values",
     desc: "Our work is guided by scientific rigor, ICH-aligned comparability standards, customer-centric timelines, transparent reporting, and collaboration.",
-  },
-] as const;
-
-const CAPABILITY_ACCENTS = [
-  "bg-[#ECFDF5]",
-  "bg-teal-50",
-  "bg-emerald-50",
-  "bg-green-50",
-] as const;
-
-const WHO_WE_SERVE = [
-  {
-    icon: FlaskIcon,
-    badgeBg: "bg-emerald-100 text-[#054E31]",
-    label: "Biopharma sponsors developing",
-    strong: "Biosimilars & Comparability Dossiers",
-  },
-  {
-    icon: ShieldIcon,
-    badgeBg: "bg-teal-100 text-teal-700",
-    label: "Teams advancing novel",
-    strong: "mAbs, Bispecifics, Peptides & ADCs",
-  },
-  {
-    icon: FactoryIcon,
-    badgeBg: "bg-green-100 text-[#00874E]",
-    label: "Process groups scaling",
-    strong: "Upstream Fermentation & Downstream Purification",
-  },
-  {
-    icon: CheckCircleIcon,
-    badgeBg: "bg-emerald-100 text-[#00A862]",
-    label: "CMC & analytical leads executing",
-    strong: "Method Qualification & Stability Studies",
   },
 ] as const;
 
@@ -170,101 +134,52 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. DARK DOT-GRID OUR TEAM & LEADERSHIP */}
+      {/* 5. OUR TEAM & LEADERSHIP */}
       <section
         id="leadership"
-        className="bg-gradient-to-br from-[#043622] via-[#054E31] to-[#043622] text-white py-14 sm:py-16 mb-12 relative overflow-hidden scroll-mt-24"
+        className="bg-white border-b border-slate-200 py-12 sm:py-14 mb-8 scroll-mt-24"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-15 bg-[radial-gradient(#1CD276_1px,transparent_1px)] [background-size:18px_18px]"
-        />
-        <div className="container-boxed relative z-10">
+        <div className="container-boxed">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold mb-3">Our Team &amp; Leadership</h2>
-            <p className="text-emerald-100/85 font-light max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#111916] mb-3">
+              Our Team &amp; Leadership
+            </h2>
+            <p className="text-base sm:text-lg text-[#5A6560] font-normal max-w-2xl mx-auto leading-relaxed">
               Decades of biopharma industry leadership across NIPER Mohali, IIT Delhi, IIT Bombay,
               Dr. Reddy&apos;s Laboratories, Jubilant, and Biocon Biologics.
             </p>
-            <div className="w-24 h-1 bg-[#1CD276] mx-auto rounded-full mt-5" />
+            <div className="w-24 h-1 bg-[#00A862] mx-auto rounded-full mt-5" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
             {SITE_CONFIG.leaders.map((leader) => (
               <div
                 key={leader.name}
-                className="bg-white/10 backdrop-blur-sm border border-white/15 p-8 rounded-3xl text-center shadow-2xl flex flex-col items-center"
+                className="bg-[#F6F8F7] border border-slate-200 hover:border-[#00A862] p-6 sm:p-7 rounded-2xl shadow-xs flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left transition-all"
               >
-                <div className="relative inline-block mb-5">
-                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white/25 shadow-xl bg-[#054E31]">
-                    <Image
-                      src={LEADER_IMAGES[leader.imageKey]}
-                      alt={leader.name}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="absolute -bottom-1 -right-1 bg-[#00A862] w-9 h-9 rounded-full flex items-center justify-center shadow-lg border-2 border-[#054E31]">
-                    <ShieldIcon className="w-4 h-4 text-white" />
-                  </div>
+                <div className="w-32 h-40 rounded-xl overflow-hidden border border-slate-200 shadow-xs bg-[#F6F8F7] shrink-0">
+                  <Image
+                    src={LEADER_IMAGES[leader.imageKey]}
+                    alt={leader.name}
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
 
-                <h3 className="text-2xl font-bold mb-1">{leader.name}</h3>
-                <p className="text-[#1CD276] font-semibold mb-2 tracking-wider uppercase text-xs">
-                  {leader.role}
-                </p>
-                <p className="text-xs text-emerald-100/85 font-medium">{leader.credentials}</p>
-                <p className="text-xs text-emerald-100/75 mb-4">{leader.experience}</p>
-                <p className="text-emerald-50/90 leading-relaxed text-sm italic border-t border-white/15 pt-4">
-                  &ldquo;{leader.bio}&rdquo;
-                </p>
+                <div className="space-y-2">
+                  <div>
+                    <h3 className="text-xl font-bold text-[#111916]">{leader.name}</h3>
+                    <p className="text-[#00A862] font-semibold tracking-wider uppercase text-xs mt-0.5">
+                      {leader.role}
+                    </p>
+                  </div>
+                  <p className="text-xs text-[#111916] font-medium">{leader.credentials}</p>
+                  <p className="text-xs text-[#5A6560]">{leader.experience}</p>
+                  <p className="text-sm text-[#5A6560] leading-relaxed italic border-t border-slate-100 pt-3">
+                    &ldquo;{leader.bio}&rdquo;
+                  </p>
+                </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. WHO WE SERVE (ROUNDED CONTAINER CARD + CHIPS + CALLOUT) */}
-      <section className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white p-6 sm:p-10 rounded-3xl shadow-sm border border-slate-200">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-[#111916] mb-3 inline-block pb-3 border-b-4 border-[#00A862]">
-              Who We Serve
-            </h2>
-            <p className="text-[#5A6560] font-normal max-w-2xl mx-auto mt-3 text-sm sm:text-base">
-              Ikesia Biologics partners directly with biopharmaceutical sponsors, R&amp;D
-              institutions, and biotech innovators requiring high-resolution analytical and
-              bioprocessing data packages.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-            {WHO_WE_SERVE.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.strong}
-                  className="flex items-center gap-4 bg-[#F6F8F7] p-5 rounded-xl border border-slate-100"
-                >
-                  <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${item.badgeBg}`}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="text-sm text-[#475550]">
-                    {item.label} <strong className="text-[#111916]">{item.strong}</strong>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="bg-[#ECFDF5] border border-emerald-200 rounded-xl p-5 flex items-start gap-4">
-            <ShieldIcon className="w-5 h-5 text-[#00A862] shrink-0 mt-0.5" />
-            <p className="text-[#054E31] text-sm font-medium leading-relaxed">
-              All analytical, bioassay, and biosimilar comparability studies are executed from our
-              Electronic City Phase-1 laboratory in Bengaluru with strict quality governance and
-              submission-ready reporting.
-            </p>
           </div>
         </div>
       </section>
