@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import ContactFormClient from "@/components/ContactFormClient";
 import { ArrowRightIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/Icons";
 import { SITE_CONFIG } from "@/data/siteData";
 
@@ -31,21 +29,8 @@ export default function ContactPage() {
 
       <section className="py-16 bg-white">
         <div className="container-boxed space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7">
-              <Suspense
-                fallback={
-                  <div className="rounded-2xl bg-white p-8 border border-slate-200 text-sm text-[#5A6560]">
-                    Loading inquiry form...
-                  </div>
-                }
-              >
-                <ContactFormClient />
-              </Suspense>
-            </div>
-
-            <div className="lg:col-span-5 space-y-5">
-              <div className="bg-white rounded-2xl border border-slate-200/90 p-6 space-y-4 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            <div className="bg-[#F6F8F7] rounded-2xl border border-slate-200/90 p-6 space-y-4 shadow-xs">
                 <h2 className="text-xl font-semibold text-[#111916]">Our Office Information</h2>
                 <div className="space-y-3 text-sm text-[#5A6560]">
                   <p className="flex items-start gap-2.5">
@@ -103,7 +88,6 @@ export default function ContactPage() {
                   </a>
                 </div>
               </div>
-            </div>
           </div>
 
           <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 space-y-4 shadow-xs">

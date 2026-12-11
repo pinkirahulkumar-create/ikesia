@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import {
   ArrowRightIcon,
   CheckCircleIcon,
-  FlaskIcon,
 } from "@/components/Icons";
 import InstrumentCarouselClient, {
   type InstrumentSlide,
@@ -15,12 +14,13 @@ import {
   SERVICE_CATALOG,
   SITE_CONFIG,
 } from "@/data/siteData";
-import characterizationImg from "../../../../public/images/characterization.png";
 import agilentInfinityLabHplcImg from "../../../../public/images/instruments/agilent-infinitylab-hplc.jpg";
 import agilentLcmsQtofImg from "../../../../public/images/instruments/agilent-lcms-qtof.jpg";
+import bioassaySlide1Img from "../../../../public/images/instruments/bioassay-slide-1.jpg";
+import bioassaySlide2Img from "../../../../public/images/instruments/bioassay-slide-2.jpg";
+import bioassaySlide3Img from "../../../../public/images/instruments/bioassay-slide-3.jpg";
 import cytivaAktaStartImg from "../../../../public/images/instruments/cytiva-akta-start.jpg";
 import cytivaBiacore1kImg from "../../../../public/images/instruments/cytiva-biacore-1k.jpg";
-import haierBiomedicalImg from "../../../../public/images/instruments/haier-biomedical.png";
 import ikaHabitatBioreactorImg from "../../../../public/images/instruments/ika-habitat-bioreactor.jpg";
 import ikaHabitatControlImg from "../../../../public/images/instruments/ika-habitat-control.jpg";
 import jascoFp8350Img from "../../../../public/images/instruments/jasco-fp8350.jpg";
@@ -85,17 +85,21 @@ const DISTRIBUTED_INSTRUMENTS: readonly InstrumentSlide[] = [
 
 const HERO_BIOASSAY_SLIDES: readonly InstrumentSlide[] = [
   {
-    src: characterizationImg,
-    name: "Biologics Analytical & Assay Lab",
+    src: bioassaySlide1Img,
+    name: "Cellular Bioassay & Potency Suite",
     tag: "Binding & Potency",
     objectPos: "object-center",
   },
   {
-    src: haierBiomedicalImg,
-    name: "Haier Biomedical CO2 Incubator",
-    tag: "Cell Culture Suite",
-    fit: "contain",
-    bgClass: "bg-[#03140D]",
+    src: bioassaySlide2Img,
+    name: "Cell Culture & Assay Platform",
+    tag: "ADCC • CDC • Cell Assays",
+    objectPos: "object-center",
+  },
+  {
+    src: bioassaySlide3Img,
+    name: "Immunogenicity & Bioassay Lab",
+    tag: "Functional Characterization",
     objectPos: "object-center",
   },
 ];
@@ -394,71 +398,6 @@ export default async function ServiceDetailPage({
                   </div>
                 );
               })}
-            </div>
-
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div
-                className={
-                  isPhysicochemical ||
-                  isMethodQualification ||
-                  isBiosimilarity ||
-                  isRegulatory ||
-                  isFermentation
-                    ? "grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
-                    : "space-y-3"
-                }
-              >
-                <div
-                  className={
-                    isPhysicochemical ||
-                    isMethodQualification ||
-                    isBiosimilarity ||
-                    isRegulatory ||
-                    isFermentation
-                      ? "md:col-span-7 space-y-3"
-                      : "space-y-3"
-                  }
-                >
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00A862]">
-                    <FlaskIcon className="w-4 h-4" />
-                    Instrumentation &amp; Platforms
-                  </div>
-                  {isPhysicochemical ? (
-                    <h3 className="text-xl sm:text-2xl font-semibold text-[#111916]">
-                      AUC-based Structural Elucidation
-                    </h3>
-                  ) : (
-                    <p className="text-sm sm:text-base font-medium text-[#111916] leading-relaxed">
-                      {service.instruments}
-                    </p>
-                  )}
-                </div>
-                {isPhysicochemical && (
-                  <div className="md:col-span-5">
-                    <InstrumentFigure inst={DISTRIBUTED_INSTRUMENTS[3]} />
-                  </div>
-                )}
-                {isMethodQualification && (
-                  <div className="md:col-span-5">
-                    <InstrumentFigure inst={HERO_METHOD_SLIDES[2]} />
-                  </div>
-                )}
-                {isBiosimilarity && (
-                  <div className="md:col-span-5">
-                    <InstrumentFigure inst={HERO_BIOSIMILARITY_SLIDES[1]} />
-                  </div>
-                )}
-                {isRegulatory && (
-                  <div className="md:col-span-5">
-                    <InstrumentFigure inst={HERO_REGULATORY_SLIDES[1]} />
-                  </div>
-                )}
-                {isFermentation && (
-                  <div className="md:col-span-5">
-                    <InstrumentFigure inst={HERO_FERMENTATION_SLIDES[2]} />
-                  </div>
-                )}
-              </div>
             </div>
           </div>
         </div>

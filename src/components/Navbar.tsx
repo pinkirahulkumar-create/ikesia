@@ -144,16 +144,6 @@ export default function Navbar() {
         {/* Desktop CTAs */}
         <div className="hidden lg:flex items-center gap-3">
           <Link
-            href={SITE_CONFIG.appointmentPath}
-            className={`px-4 py-2.5 text-sm font-medium rounded-xl border transition-colors ${
-              isTabActive("/appointment")
-                ? "border-[#00A862] text-[#00A862] bg-[#ECFDF5]/60 underline decoration-2 underline-offset-4"
-                : "border-slate-200 text-[#111916] hover:border-[#00A862] hover:text-[#00A862]"
-            }`}
-          >
-            Appointment
-          </Link>
-          <Link
             href="/contact"
             className={`px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#00A862] text-white hover:bg-[#00874E] transition-colors shadow-xs ${
               isTabActive("/contact") ? "underline decoration-2 underline-offset-4" : ""
