@@ -8,7 +8,7 @@ import {
   ShieldIcon,
 } from "@/components/Icons";
 import { SITE_CONFIG } from "@/data/siteData";
-import aboutLabImg from "../../../public/images/about-lab.png";
+import aboutLabImg from "../../../public/images/about-hplc-lab.jpg";
 import drSawrajImg from "../../../public/images/dr-sawraj-singh.jpg";
 import rekhaImg from "../../../public/images/rekha.jpg";
 
@@ -51,7 +51,7 @@ export default function AboutPage() {
   return (
     <div className="bg-[#F6F8F7] pb-14">
       {/* 1. CENTERED HERO BANNER WITH BLURRED ORBS */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#043622] via-[#054E31] to-[#086B43] text-white py-7 sm:py-9 mb-12">
+      <section className="relative overflow-hidden bg-[#043622] text-white py-7 sm:py-9 mb-12">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[100%] rounded-full bg-gradient-to-br from-[#1CD276]/20 to-[#00A862]/20 blur-[100px]" />
           <div className="absolute bottom-0 right-0 w-[40%] h-[80%] rounded-full bg-gradient-to-tl from-[#1CD276]/15 to-teal-500/15 blur-[120px]" />

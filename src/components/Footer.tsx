@@ -22,34 +22,21 @@ const CAPABILITY_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-[#054229] to-[#043622] text-emerald-50 pt-8 sm:pt-10 pb-5">
+    <footer className="bg-[#043622] text-emerald-50 pt-8 sm:pt-10 pb-5">
       <div className="container-boxed">
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 pb-6 border-b border-white/15">
           {/* Brand Column */}
-          <div className="col-span-2 lg:col-span-4 space-y-2.5">
+          <div className="col-span-2 lg:col-span-3 flex items-start">
             <Link
               href="/"
-              className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-xs"
+              className="inline-flex items-center rounded-2xl bg-white px-4 py-3 shadow-xs"
             >
               <Image
                 src={ikesiaLogoHd}
                 alt="Ikesia Biologics"
-                className="h-12 w-auto object-contain"
+                className="h-28 sm:h-32 w-auto object-contain"
               />
             </Link>
-            <p className="text-xs text-emerald-100/85 leading-relaxed max-w-sm">
-              {SITE_CONFIG.description}
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {SITE_CONFIG.qualityStandards.map((item) => (
-                <span
-                  key={item.code}
-                  className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-emerald-100 border border-white/15"
-                >
-                  {item.code}
-                </span>
-              ))}
-            </div>
           </div>
 
           {/* Useful Links */}

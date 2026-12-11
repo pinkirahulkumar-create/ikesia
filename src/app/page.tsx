@@ -18,7 +18,7 @@ export default function HomePage() {
   return (
     <>
       {/* 1. HERO SECTION (Rich Jewel Emerald Gradient + Crisp Grid + 3 Quick Pillar Cards) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-6 sm:py-9 lg:py-11">
+      <section className="relative overflow-hidden bg-[#043622] text-white py-6 sm:py-9 lg:py-11">
         <div className="pointer-events-none absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#1CD276]/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 right-0 w-[28rem] h-[28rem] rounded-full bg-[#00A862]/20 blur-3xl" />
 

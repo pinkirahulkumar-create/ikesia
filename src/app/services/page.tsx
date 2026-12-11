@@ -13,7 +13,7 @@ export default function ServicesPage() {
     <Suspense
       fallback={
         <div>
-          <section className="bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-7 sm:py-9">
+          <section className="bg-[#043622] text-white py-7 sm:py-9">
             <div className="container-boxed space-y-3">
               <h1 className="text-2xl sm:text-3xl font-bold text-[#1CD276]">Services</h1>
               <p className="text-base sm:text-lg text-emerald-50/85 font-normal leading-relaxed">

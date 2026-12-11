@@ -33,7 +33,7 @@ const TECHNICAL_NOTES = [
 export default function ResourcesPage() {
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-7 sm:py-9">
+      <section className="relative overflow-hidden bg-[#043622] text-white py-7 sm:py-9">
         <div className="container-boxed relative z-10 space-y-3 max-w-3xl">
           <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#1CD276]">
             Scientific Resources

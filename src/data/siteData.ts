@@ -805,7 +805,7 @@ export const SERVICE_CATALOG: ServiceCatalogEntry[] = [
         heading: "Physicochemical & Structural Parity",
         points: [
           "Head-to-head sequence, PTM MAM, glycoform, and disulphide comparisons across lots",
-          "Orthogonal HOS comparability via CD, FTIR, DSC, NMR, AUC, and SEC-MALS",
+          "Orthogonal HOS comparability via CD, FTIR, DSC, Surface tension, NMR, AUC, and SEC-MALS",
         ],
       },
       {

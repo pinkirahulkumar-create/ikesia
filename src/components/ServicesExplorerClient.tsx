@@ -148,7 +148,7 @@ function ServicesExplorerInner({
   return (
     <div>
       {/* RICH JEWEL EMERALD HERO SEARCH & QUICK MODALITY BAR */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white py-7 sm:py-9">
+      <section className="relative overflow-hidden bg-[#043622] text-white py-7 sm:py-9">
         <div className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-[#1CD276]/15 blur-3xl" />
 
         <div className="container-boxed relative z-10 space-y-6">

@@ -15,7 +15,7 @@ export interface InstrumentSlide {
 export default function InstrumentCarouselClient({
   slides,
   intervalMs = 3500,
-  overlayClass = "bg-gradient-to-r from-slate-950/70 via-slate-900/35 to-transparent",
+  overlayClass = "",
 }: {
   slides: readonly InstrumentSlide[];
   intervalMs?: number;
@@ -48,23 +48,23 @@ export default function InstrumentCarouselClient({
           {slides.map((slide) => (
             <div
               key={slide.name + slide.tag}
-              className={`relative h-full w-full shrink-0 ${slide.bgClass ?? "bg-slate-950"}`}
+              className={`relative h-full w-full shrink-0 ${slide.bgClass ?? "bg-[#043622]"}`}
             >
               <Image
                 src={slide.src}
                 alt={slide.name}
                 priority
                 className={`h-full w-full ${
-                  slide.fit === "cover" ? "object-cover" : "object-contain"
+                  slide.fit === "contain" ? "object-contain" : "object-cover"
                 } ${slide.objectPos ?? "object-center"}`}
               />
             </div>
           ))}
         </div>
-        <div className={`absolute inset-0 ${overlayClass}`} />
+        {overlayClass && <div className={`absolute inset-0 ${overlayClass}`} />}
       </div>
 
-      {/* Subtle Interactive Slide Indicator in Hero Bottom-Right */}
+      {/* Subtle Interactive Slide Indicator in Bottom-Right */}
       {slides.length > 1 && (
         <div
           onPointerEnter={(e) => {
@@ -73,7 +73,7 @@ export default function InstrumentCarouselClient({
           onPointerLeave={(e) => {
             if (e.pointerType === "mouse") setPaused(false);
           }}
-          className="hidden sm:flex items-center gap-3 absolute right-6 bottom-5 z-20 rounded-full bg-black/40 border border-white/15 px-3.5 py-1.5 backdrop-blur-sm text-xs text-white"
+          className="hidden sm:flex items-center gap-3 absolute right-3 bottom-3 z-20 rounded-full bg-black/55 border border-white/15 px-3.5 py-1.5 backdrop-blur-sm text-xs text-white"
         >
           <span className="font-medium text-emerald-100/95">{activeSlide.name}</span>
           <div className="flex items-center gap-1.5">

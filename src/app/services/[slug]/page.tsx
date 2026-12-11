@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowRightIcon,
-  CheckCircleIcon,
-} from "@/components/Icons";
+import { CheckCircleIcon } from "@/components/Icons";
 import InstrumentCarouselClient, {
   type InstrumentSlide,
 } from "@/components/InstrumentCarouselClient";
 import {
   getServiceBySlug,
   SERVICE_CATALOG,
-  SITE_CONFIG,
 } from "@/data/siteData";
 import agilentInfinityLabHplcImg from "../../../../public/images/instruments/agilent-infinitylab-hplc.jpg";
 import agilentLcmsQtofImg from "../../../../public/images/instruments/agilent-lcms-qtof.jpg";
@@ -33,19 +28,21 @@ import regulatoryComplianceIchImg from "../../../../public/images/instruments/re
 import regulatoryDossierReviewImg from "../../../../public/images/instruments/regulatory-dossier-review.jpg";
 import spectramaxId5Img from "../../../../public/images/instruments/spectramax-id5.jpg";
 import stabilityChambersSuiteImg from "../../../../public/images/instruments/stability-chambers-suite.jpg";
+import surfaceTensionAnalyzerImg from "../../../../public/images/instruments/surface-tension-analyzer.jpg";
 import watersArcWyattMalsImg from "../../../../public/images/instruments/waters-arc-wyatt-mals.jpg";
+import zetasizerTopImg from "../../../../public/images/instruments/zetasizer-top.jpg";
 
 const HERO_INSTRUMENT_SLIDES: readonly InstrumentSlide[] = [
-  {
-    src: optimaAucImg,
-    name: "Beckman Coulter Optima AUC",
-    tag: "Analytical Ultracentrifugation",
-    objectPos: "object-center",
-  },
   {
     src: agilentLcmsQtofImg,
     name: "Agilent LC-MS/MS Q-TOF",
     tag: "LC-MS / Mass Spectrometry",
+    objectPos: "object-center",
+  },
+  {
+    src: optimaAucImg,
+    name: "Beckman Coulter Optima AUC",
+    tag: "Analytical Ultracentrifugation",
     objectPos: "object-center",
   },
 ];
@@ -248,6 +245,7 @@ export default async function ServiceDetailPage({
   const isMethodQualification = service.slug === "method-qualification";
   const isStability = service.slug === "stability";
   const isBiosimilarity = service.slug === "biosimilarity";
+  const isImpurities = service.slug === "impurities";
   const isRegulatory = service.slug === "regulatory";
   const isFermentation = service.slug === "fermentation";
   const heroSlides = isPhysicochemical
@@ -269,10 +267,13 @@ export default async function ServiceDetailPage({
   return (
     <div>
       {/* RICH JEWEL EMERALD HERO HEADER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#054E31] via-[#065938] to-[#086B43] text-white min-h-[480px] sm:min-h-[560px] lg:min-h-[600px] flex items-center py-16 sm:py-24">
-        {heroSlides && <InstrumentCarouselClient slides={heroSlides} intervalMs={3500} />}
-        <div className="container-boxed relative z-10">
-          <div className="max-w-3xl space-y-4">
+      <section className="relative overflow-hidden bg-[#043622] text-white py-10 sm:py-14">
+        <div
+          className={`container-boxed relative z-10 ${
+            heroSlides ? "grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" : ""
+          }`}
+        >
+          <div className={heroSlides ? "lg:col-span-6 space-y-4" : "max-w-3xl space-y-4"}>
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#1CD276]">
                 {service.divisionLabel}
@@ -282,30 +283,22 @@ export default async function ServiceDetailPage({
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold leading-tight text-white drop-shadow-xs">
+            <h1 className="text-2xl sm:text-3xl font-bold leading-tight text-white">
               {service.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-emerald-50/95 leading-relaxed font-normal drop-shadow-xs">
+            <p className="text-base sm:text-lg text-emerald-50/95 leading-relaxed font-normal">
               {service.description}
             </p>
-
-            <div className="flex flex-wrap gap-3.5 pt-2">
-              <Link
-                href={`/contact?service=${encodeURIComponent(service.title)}`}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00A862] hover:bg-[#00874E] text-white font-semibold text-sm transition-colors shadow-sm"
-              >
-                Request Study Proposal
-                <ArrowRightIcon className="w-4 h-4" />
-              </Link>
-              <Link
-                href={SITE_CONFIG.appointmentPath}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/30 hover:bg-white/10 text-white font-semibold text-sm transition-colors"
-              >
-                Schedule Scientific Call
-              </Link>
-            </div>
           </div>
+
+          {heroSlides && (
+            <div className="lg:col-span-6">
+              <div className="relative h-72 sm:h-80 lg:h-96 rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#043622]">
+                <InstrumentCarouselClient slides={heroSlides} intervalMs={3500} />
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -318,6 +311,8 @@ export default async function ServiceDetailPage({
                 if (isPhysicochemical && idx === 1) return null;
                 const isFirstVisual = isPhysicochemical && idx === 0;
                 const isBioassayVisual = isBioassays && idx === 0;
+                const isBiosimilarityVisual = isBiosimilarity && idx === 0;
+                const isImpuritiesVisual = isImpurities && idx === 0;
                 const isHosDuo = isPhysicochemical && idx === 2;
                 const methodGroupVisual = isMethodQualification
                   ? idx === 0
@@ -327,7 +322,11 @@ export default async function ServiceDetailPage({
                       : null
                   : null;
                 const hasSideVisual =
-                  isFirstVisual || isBioassayVisual || methodGroupVisual !== null;
+                  isFirstVisual ||
+                  isBioassayVisual ||
+                  isBiosimilarityVisual ||
+                  isImpuritiesVisual ||
+                  methodGroupVisual !== null;
                 return (
                   <div
                     key={group.heading}
@@ -348,6 +347,30 @@ export default async function ServiceDetailPage({
                       {isBioassayVisual && (
                         <div className="md:col-span-5">
                           <InstrumentFigure inst={HERO_BIOASSAY_SLIDES[0]} />
+                        </div>
+                      )}
+                      {isBiosimilarityVisual && (
+                        <div className="md:col-span-5">
+                          <InstrumentFigure
+                            inst={{
+                              src: surfaceTensionAnalyzerImg,
+                              name: "Biolin Scientific Optical Tensiometer",
+                              tag: "Surface Tension",
+                              objectPos: "object-center",
+                            }}
+                          />
+                        </div>
+                      )}
+                      {isImpuritiesVisual && (
+                        <div className="md:col-span-5">
+                          <InstrumentFigure
+                            inst={{
+                              src: zetasizerTopImg,
+                              name: "Malvern Zetasizer Advance Pro",
+                              tag: "Dynamic Light Scattering",
+                              objectPos: "object-center",
+                            }}
+                          />
                         </div>
                       )}
                       {methodGroupVisual && (
