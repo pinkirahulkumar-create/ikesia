@@ -20,7 +20,10 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   verification: {
-    google: "KyZX-uFKg7v4aNZyy6Bzov8TbkXvwQ2-4xWWnpFHmOc",
+    google: [
+      "KyZX-uFKg7v4aNZyy6Bzov8TbkXvwQ2-4xWWnpFHmOc",
+      "PtIbgYatFdAx5dr1UH_aB_T9PJwBjzkbBKMUMvFNdt0",
+    ],
   },
 };
 

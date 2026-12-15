@@ -310,7 +310,7 @@ export default async function ServiceDetailPage({
               {service.scopeGroups.map((group, idx) => {
                 if (isPhysicochemical && idx === 1) return null;
                 const isFirstVisual = isPhysicochemical && idx === 0;
-                const isBioassayVisual = isBioassays && idx === 0;
+                const isBioassayVisual = isBioassays && (idx === 0 || idx === 1);
                 const isBiosimilarityVisual = isBiosimilarity && idx === 0;
                 const isImpuritiesVisual = isImpurities && idx === 0;
                 const isHosDuo = isPhysicochemical && idx === 2;
@@ -346,7 +346,9 @@ export default async function ServiceDetailPage({
                       )}
                       {isBioassayVisual && (
                         <div className="md:col-span-5">
-                          <InstrumentFigure inst={HERO_BIOASSAY_SLIDES[0]} />
+                          <InstrumentFigure
+                            inst={idx === 0 ? HERO_BIOSIMILARITY_SLIDES[0] : HERO_BIOASSAY_SLIDES[0]}
+                          />
                         </div>
                       )}
                       {isBiosimilarityVisual && (
