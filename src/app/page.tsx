@@ -31,7 +31,7 @@ export default function HomePage() {
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight">
               State-of-the-art{" "}
               <span className="text-[#1CD276]">biologics</span>{" "}
-              development services.
+              development.
             </h1>
 
             <p className="text-base sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl font-normal">

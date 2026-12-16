@@ -371,6 +371,7 @@ export default async function ServiceDetailPage({
                               name: "Malvern Zetasizer Advance Pro",
                               tag: "Dynamic Light Scattering",
                               objectPos: "object-center",
+                              fit: "contain",
                             }}
                           />
                         </div>
