@@ -118,7 +118,7 @@ export default function HomePage() {
       {/* VIBRANT EMERALD CTA BANNER */}
       <section className="py-10 sm:py-12 bg-[#F6F8F7] border-t border-slate-200/80">
         <div className="container-boxed">
-          <div className="rounded-3xl bg-gradient-to-r from-[#00A862] to-[#00874E] text-white p-7 sm:p-10 shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
+          <div className="rounded-3xl bg-gradient-to-r from-[#043622] via-[#054E31] to-[#086B43] text-white p-7 sm:p-10 shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
             <div className="space-y-3 max-w-2xl">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-white">
                 Initiate a Study
