@@ -113,7 +113,7 @@ export default function Footer() {
           <p className="lg:text-center">
             Designed &amp; Developed by{" "}
             <a
-              href="https://www.jayanticybernetics.in/"
+              href="https://www.jayanticybernetics.in/?utm_source=ikesiabiologics&utm_medium=footer&utm_campaign=client_credit"
               target="_blank"
               rel="noopener"
               title="Jayanti Cybernetics — Website & Software Development Company"
@@ -127,6 +127,22 @@ export default function Footer() {
             Biologics Characterization &amp; Bioprocessing CRO • Bengaluru
           </p>
         </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Ikesia Biologics",
+              url: "https://ikesiabiologics.com",
+              creator: {
+                "@type": "Organization",
+                name: "Jayanti Cybernetics",
+                url: "https://jayanticybernetics.in",
+              },
+            }),
+          }}
+        />
       </div>
     </footer>
   );
