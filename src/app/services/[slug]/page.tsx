@@ -9,7 +9,7 @@ import {
   getServiceBySlug,
   SERVICE_CATALOG,
 } from "@/data/siteData";
-import agilentInfinityLabHplcImg from "../../../../public/images/instruments/agilent-infinitylab-hplc.jpg";
+import agilentInfinityLabHplcImg from "../../../../public/images/instruments/agilent-infinitylab-lc-stack.jpg";
 import agilentLcmsQtofImg from "../../../../public/images/instruments/agilent-lcms-qtof.jpg";
 import bioassaySlide1Img from "../../../../public/images/instruments/bioassay-slide-1.jpg";
 import bioassaySlide2Img from "../../../../public/images/instruments/bioassay-slide-2.jpg";
@@ -107,6 +107,7 @@ const HERO_METHOD_SLIDES: readonly InstrumentSlide[] = [
     name: "Agilent InfinityLab LC Suite",
     tag: "Dual LC / Assist Hub",
     objectPos: "object-center",
+    fit: "contain",
   },
   {
     src: spectramaxId5Img,
