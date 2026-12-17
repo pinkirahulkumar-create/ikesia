@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import BackToTopButton from "@/components/BackToTopButton";
+import VisitorTracker from "@/components/VisitorTracker";
 import BreadcrumbBar from "@/components/BreadcrumbBar";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -40,6 +41,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <BackToTopButton />
+        <VisitorTracker />
       </body>
     </html>
   );
