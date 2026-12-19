@@ -15,7 +15,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true">
@@ -32,29 +32,32 @@ export default function Navbar() {
           <div className="leading-tight">
             <div className="text-sm font-extrabold text-slate-900 sm:text-base">नवयुग भारत अभियान</div>
             <div className="text-[11px] font-bold text-orange-600 sm:text-xs">
-              Reform Politics • Mission 2029
+              Reform Politics, Reform India
             </div>
           </div>
         </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`transition hover:text-orange-600 ${
-                pathname === item.href ? "text-orange-600" : ""
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const active = pathname === item.href || pathname === `${item.href}/`;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`transition hover:text-orange-600 ${
+                  active ? "font-bold text-orange-600" : ""
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <Link
             href="/join"
-            className="rounded-lg bg-orange-600 px-4 py-2 text-white transition hover:bg-orange-700"
+            className="rounded-lg bg-orange-600 px-4 py-2 text-white shadow-sm transition hover:bg-orange-700"
           >
-            जुड़ें / दावेदारी
+            अभियान से जुड़ें
           </Link>
         </nav>
 
@@ -70,7 +73,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
-            aria-label="मेनू खोलें"
+            aria-label={open ? "मेनू बंद करें" : "मेनू खोलें"}
             aria-expanded={open}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-800"
           >
@@ -89,28 +92,29 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {open && (
-        <nav className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+        <nav className="border-t border-slate-200 bg-white px-4 py-3 shadow-lg md:hidden">
           <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={`rounded-lg px-3 py-2.5 text-sm font-bold ${
-                  pathname === item.href
-                    ? "bg-orange-50 text-orange-700"
-                    : "text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const active = pathname === item.href || pathname === `${item.href}/`;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`rounded-lg px-3 py-2.5 text-sm font-bold ${
+                    active ? "bg-orange-50 text-orange-700" : "text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <Link
               href="/join"
               onClick={() => setOpen(false)}
               className="mt-2 rounded-lg bg-orange-600 px-3 py-2.5 text-center text-sm font-bold text-white"
             >
-              अभियान से जुड़ें / दावेदारी करें
+              पंजीकरण एवं दावेदारी
             </Link>
           </div>
         </nav>
