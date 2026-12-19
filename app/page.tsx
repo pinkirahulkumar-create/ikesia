@@ -1,69 +1,322 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+const MANIFESTO_PREVIEW = [
+  {
+    icon: "⚖️",
+    title: "1. कोई गुंडा या अपराधी नहीं",
+    desc: "गंभीर अपराध या केस वाले किसी भी व्यक्ति को टिकट या पद नहीं मिलेगा। हर उम्मीदवार का पूरा रिकॉर्ड वेबसाइट पर सबके सामने होगा।",
+  },
+  {
+    icon: "🎓",
+    title: "2. 100% पढ़ा-लिखा नेतृत्व",
+    desc: "सभी उम्मीदवार पढ़े-लिखे (ग्रेजुएट या अपने काम के जानकार) होंगे, ताकि वे जनता की समस्याएं और सरकारी बजट सही से समझ सकें।",
+  },
+  {
+    icon: "🔍",
+    title: "3. 0% भ्रष्टाचार, पूरा हिसाब",
+    desc: "भ्रष्टाचार पर बिल्कुल सख्ती होगी। अभियान का चंदा और जीतने के बाद मिलने वाले हर सरकारी पैसे का हिसाब वेबसाइट पर लाइव दिखेगा।",
+  },
+  {
+    icon: "🏫",
+    title: "4. 100% मुफ्त पढ़ाई (सरकारी अधिग्रहण)",
+    desc: "प्राइवेट स्कूलों को सरकार अधिग्रहित कर खुद चलाएगी। हर बच्चे को बिना किसी फीस के अच्छी पढ़ाई, किताबें और डिजिटल सुविधाएं मुफ्त मिलेंगी।",
+  },
+  {
+    icon: "🏥",
+    title: "5. 100% मुफ्त और सरकारी इलाज",
+    desc: "प्राइवेट अस्पतालों का सिस्टम खत्म होगा। हर नागरिक को हर बीमारी का 100% मुफ्त इलाज, जांच और दवाइयां सरकारी अस्पतालों में मिलेंगी।",
+  },
+  {
+    icon: "🇮🇳",
+    title: "6. अंडर-35 युवा और 33% महिला शक्ति",
+    desc: "25 से 35 साल के युवाओं और 33% महिला आरक्षण के तहत महिलाओं को पूरे देश की लोकसभा सीटों पर आगे लाया जाएगा।",
+  },
+];
+
+const ROADMAP_STEPS = [
+  {
+    step: "कदम 1",
+    title: "साफ छवि वाले युवाओं की पहचान",
+    desc: "हर लोकसभा क्षेत्र से 25 से 35 साल के पढ़े-लिखे और ईमानदार युवाओं को जोड़ना।",
+  },
+  {
+    step: "कदम 2",
+    title: "33% महिला नेतृत्व का गठन",
+    desc: "हर राज्य में महिला नेतृत्व विंग बनाकर महिलाओं को बराबर की भागीदारी देना।",
+  },
+  {
+    step: "कदम 3",
+    title: "ECI रजिस्ट्रेशन व पब्लिक हलफनामा",
+    desc: "टीम तैयार होने पर चुनाव आयोग (ECI) में औपचारिक रजिस्ट्रेशन और सभी उम्मीदवारों का रिकॉर्ड सार्वजनिक करना।",
+  },
+  {
+    step: "कदम 4",
+    title: "मिशन 2029 लोकसभा दावेदारी",
+    desc: "2026 के 850-सीट ढांचे और 33% महिला आरक्षण के तहत पूरे देश में चुनाव लड़ना।",
+  },
+];
+
+const ROLES = [
+  {
+    title: "अंडर-35 लोकसभा उम्मीदवार",
+    desc: "25 से 35 साल के शिक्षित युवा जो अपने क्षेत्र का नेतृत्व करना चाहते हैं।",
+  },
+  {
+    title: "महिला नेतृत्व विंग",
+    desc: "33% महिला आरक्षण के तहत राजनीति में बदलाव लाने वाली महिलाएं।",
+  },
+  {
+    title: "जमीनी वॉलंटियर",
+    desc: "अपने गांव, शहर और वार्ड में लोगों को अभियान से जोड़ने वाले साथी।",
+  },
+  {
+    title: "डिजिटल एवं मीडिया टीम",
+    desc: "सोशल मीडिया, कंटेंट और पारदर्शिता डैशबोर्ड संभालने वाले युवा।",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* 1. Hero Section */}
+      <section className="border-b border-slate-200 bg-gradient-to-br from-orange-50 via-white to-emerald-50 py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-bold text-orange-700">
+              जन-सुधार अभियान • Pre-Registration Movement
+            </span>
+            <h1 className="mt-4 text-3xl font-extrabold leading-tight text-slate-900 md:text-5xl">
+              साफ राजनीति, पढ़ा-लिखा नेतृत्व — <span className="text-orange-600">मिशन 2029</span>
+            </h1>
+            <p className="mt-4 text-base text-slate-600 md:text-lg">
+              0% भ्रष्टाचार, कोई अपराधी नहीं, और पूरे देश में 100% मुफ्त पढ़ाई व इलाज। आइए, 25 से 35 साल के युवा और महिलाएं मिलकर नया भारत बनाएं।
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/join"
+                className="rounded-xl bg-orange-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+              >
+                अभियान से जुड़ें
+              </Link>
+              <Link
+                href="/manifesto"
+                className="rounded-xl border-2 border-blue-900 px-6 py-3 text-sm font-bold text-blue-900 transition hover:bg-blue-900 hover:text-white"
+              >
+                घोषणापत्र पढ़ें
+              </Link>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-4 text-xs font-semibold text-emerald-700">
+              <span>✔ 100% सरल पारदर्शी व्यवस्था</span>
+              <span>✔ पब्लिक हलफनामा अनिवार्य</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 md:col-span-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="text-3xl font-extrabold text-slate-900">850</div>
+              <div className="mt-1 text-sm font-bold text-slate-800">लोकसभा सीट सीमा</div>
+              <div className="mt-1 text-xs text-slate-500">संविधान (132वां संशोधन) विधेयक, 2026</div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="text-3xl font-extrabold text-slate-900">33%</div>
+              <div className="mt-1 text-sm font-bold text-slate-800">महिला आरक्षण</div>
+              <div className="mt-1 text-xs text-slate-500">106वां संविधान संशोधन, 2023</div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="text-3xl font-extrabold text-slate-900">25–35</div>
+              <div className="mt-1 text-sm font-bold text-slate-800">अंडर-35 युवा</div>
+              <div className="mt-1 text-xs text-slate-500">अनुच्छेद 84(b) के तहत पात्रता</div>
+            </div>
+            <div className="rounded-2xl bg-blue-900 p-5 text-white shadow-sm">
+              <div className="text-3xl font-extrabold">0%</div>
+              <div className="mt-1 text-sm font-bold">भ्रष्टाचार व अपराध</div>
+              <div className="mt-1 text-xs text-slate-300">कोई गुंडा या अपराधी नहीं</div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 2. Core Ideology (3 Pillars) */}
+      <section className="py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="text-center">
+            <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">नवयुग भारत अभियान ही क्यों?</h2>
+            <p className="mt-2 text-sm text-slate-600">हमारी राजनीति के 3 सबसे बड़े आधार</p>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+              <div className="text-sm font-extrabold text-orange-600">01 • ईमानदार राजनीति</div>
+              <h3 className="mt-2 text-lg font-bold text-slate-900">बाहुबल नहीं, काम की बात</h3>
+              <p className="mt-2 text-sm text-slate-600">
+                राजनीति को पैसा कमाने या गुंडागर्दी का जरिया नहीं बनने देना है। हर फैसला जनता के सामने होगा।
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+              <div className="text-sm font-extrabold text-blue-900">02 • शिक्षा और स्वास्थ्य</div>
+              <h3 className="mt-2 text-lg font-bold text-slate-900">पढ़ाई और इलाज पर 0 खर्च</h3>
+              <p className="mt-2 text-sm text-slate-600">
+                प्राइवेट स्कूलों को सरकार चलाएगी और हर बीमारी का इलाज सरकारी अस्पताल में 100% मुफ्त होगा।
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+              <div className="text-sm font-extrabold text-emerald-700">03 • युवा और महिला शक्ति</div>
+              <h3 className="mt-2 text-lg font-bold text-slate-900">नई पीढ़ी का नेतृत्व</h3>
+              <p className="mt-2 text-sm text-slate-600">
+                25 से 35 साल के पढ़े-लिखे युवा और 33% महिला आरक्षण के तहत महिलाएं देश की नीति बनाएंगी।
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* 3. ADR Fact Box */}
+      <section className="pb-12">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="rounded-2xl border-l-4 border-blue-900 bg-white p-6 shadow-sm md:p-8">
+            <div className="text-xs font-bold uppercase text-blue-900">तथ्य और संदर्भ (ADR 2024 रिपोर्ट)</div>
+            <h2 className="mt-1 text-2xl font-extrabold text-slate-900">बदलाव क्यों ज़रूरी है?</h2>
+            <p className="mt-2 text-slate-600">
+              <strong>एसोसिएशन फॉर डेमोक्रेटिक रिफॉर्म्स (ADR)</strong> और नेशनल इलेक्शन वॉच की 2024 लोकसभा रिपोर्ट के अनुसार, चुने गए 543 सांसदों में से लगभग{" "}
+              <strong>46% (251 सांसदों)</strong> ने अपने खिलाफ आपराधिक मामले घोषित किए थे, और{" "}
+              <strong>31% (170 सांसदों)</strong> पर गंभीर आपराधिक मामले दर्ज थे।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Comparison Section */}
+      <section className="bg-slate-100 py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="text-center">
+            <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">अभी का सिस्टम बनाम हमारा प्लान</h2>
+            <p className="mt-2 text-sm text-slate-600">सीधे शब्दों में समझिए कि हम क्या बदलना चाहते हैं</p>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+              <span className="inline-block rounded-md bg-red-100 px-3 py-1 text-xs font-extrabold text-red-700">
+                अभी का सिस्टम
+              </span>
+              <ul className="mt-4 space-y-3 text-sm font-medium text-slate-700">
+                <li>✖ महंगे प्राइवेट स्कूल और भारी फीस</li>
+                <li>✖ प्राइवेट अस्पतालों में लाखों का खर्च</li>
+                <li>✖ लगभग 46% सांसदों पर आपराधिक मामले (ADR 2024)</li>
+                <li>✖ सरकारी पैसे और चंदे का हिसाब आम लोगों से दूर</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border-2 border-emerald-600 bg-white p-6 shadow-sm">
+              <span className="inline-block rounded-md bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-700">
+                नवयुग भारत प्लान
+              </span>
+              <ul className="mt-4 space-y-3 text-sm font-medium text-slate-800">
+                <li>✔ प्राइवेट स्कूलों का सरकारी अधिग्रहण — सभी स्कूलों में 100% मुफ्त पढ़ाई</li>
+                <li>✔ प्राइवेट अस्पताल खत्म — हर बीमारी का 100% मुफ्त सरकारी इलाज</li>
+                <li>✔ एक भी गुंडा या गंभीर अपराधी उम्मीदवार नहीं</li>
+                <li>✔ हर रुपये का हिसाब वेबसाइट पर लाइव दिखेगा</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Manifesto Highlights */}
+      <section className="py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">हमारी 6 मुख्य गारंटियां</h2>
+              <p className="mt-1 text-sm text-slate-600">सरल हिंदी में हमारा पूरा घोषणापत्र</p>
+            </div>
+            <Link href="/manifesto" className="text-sm font-bold text-orange-600 hover:underline">
+              पूरा घोषणापत्र देखें →
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {MANIFESTO_PREVIEW.map((item) => (
+              <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="text-3xl">{item.icon}</div>
+                <h3 className="mt-3 text-lg font-extrabold text-blue-900">{item.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Mission 2029 Roadmap */}
+      <section className="bg-blue-900 py-14 text-white">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="text-center">
+            <h2 className="text-2xl font-extrabold md:text-3xl">मिशन 2029 कैसे काम करेगा?</h2>
+            <p className="mt-2 text-sm text-slate-200">2026 से 2029 तक का 4-कदम रोडमैप</p>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-4">
+            {ROADMAP_STEPS.map((s) => (
+              <div key={s.step} className="rounded-2xl bg-white/10 p-5">
+                <div className="text-xs font-bold text-orange-300">{s.step}</div>
+                <h3 className="mt-1 text-base font-extrabold">{s.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-200">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Who Can Join */}
+      <section className="py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="text-center">
+            <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">आप कैसे जुड़ सकते हैं?</h2>
+            <p className="mt-2 text-sm text-slate-600">अपनी योग्यता और समय के हिसाब से भूमिका चुनें</p>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {ROLES.map((r) => (
+              <div key={r.title} className="rounded-2xl border border-slate-200 bg-white p-5">
+                <h3 className="text-base font-extrabold text-slate-900">{r.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{r.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Transparency & 9. FAQ + CTA */}
+      <section className="bg-slate-100 py-14">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-7">
+            <span className="text-xs font-bold text-emerald-700">0% भ्रष्टाचार मॉडल</span>
+            <h2 className="mt-1 text-2xl font-extrabold text-slate-900">हर रुपये का खुला हिसाब</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              अभियान में आने वाला हर चंदा और चुनाव जीतने के बाद मिलने वाले सरकारी फंड (MPLADS) का पूरा ब्यौरा वेबसाइट पर आम जनता के लिए खुला रहेगा। कोई गुप्त लेन-देन नहीं होगा।
+            </p>
+            <Link
+              href="/mission-2029"
+              className="mt-5 inline-block text-sm font-bold text-blue-900 hover:underline"
+            >
+              अपने राज्य की स्थिति देखें →
+            </Link>
+          </div>
+
+          <div className="rounded-2xl bg-gradient-to-br from-orange-600 to-orange-700 p-7 text-white">
+            <h2 className="text-2xl font-extrabold">2029 के लिए अपनी दावेदारी पेश करें</h2>
+            <p className="mt-3 text-sm text-orange-50">
+              अगर आपकी उम्र 18+ है (उम्मीदवारी के लिए 25–35 वर्ष) और आप साफ राजनीति चाहते हैं, तो आज ही अपना पंजीकरण करें।
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/join"
+                className="rounded-xl bg-white px-6 py-3 text-sm font-extrabold text-orange-700 transition hover:bg-orange-50"
+              >
+                अभी जुड़ें / दावेदारी करें
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
