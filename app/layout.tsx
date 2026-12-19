@@ -12,22 +12,21 @@ const notoDevanagari = Noto_Sans_Devanagari({
 export const metadata: Metadata = {
   title: "नवयुग भारत अभियान — Reform Politics, Reform India | मिशन 2029",
   description:
-    "नवयुग भारत अभियान (मिशन 2029): अपराध-मुक्त राजनीति, शिक्षित व 35 वर्ष से कम उम्र का नेतृत्व, 100% निःशुल्क विश्व-स्तरीय शिक्षा और स्वास्थ्य सेवाएं।",
+    "नवयुग भारत अभियान (मिशन 2029): साफ राजनीति, नो क्रिमिनल रिकॉर्ड, 35 से कम उम्र के पढ़े-लिखे युवा, और 100% फ्री वर्ल्ड-क्लास पढ़ाई व इलाज।",
   keywords: [
     "Reform Politics Reform India",
     "नवयुग भारत अभियान",
     "मिशन 2029",
-    "अपराध मुक्त राजनीति",
-    "भ्रष्टाचार मुक्त भारत",
-    "निःशुल्क शिक्षा",
-    "निःशुल्क स्वास्थ्य सेवा",
+    "क्लीन पॉलिटिक्स",
+    "फ्री एजुकेशन",
+    "फ्री हेल्थकेयर",
     "Navyug Bharat Abhiyan",
     "Mission 2029",
   ],
   openGraph: {
     title: "नवयुग भारत अभियान — Reform Politics, Reform India",
     description:
-      "अपराध-मुक्त, पारदर्शी और शिक्षित युवा नेतृत्व। 100% निःशुल्क विश्व-स्तरीय शिक्षा एवं स्वास्थ्य।",
+      "नो क्रिमिनल रिकॉर्ड, 35 से कम उम्र के पढ़े-लिखे युवा और 100% फ्री वर्ल्ड-क्लास पढ़ाई व इलाज।",
     type: "website",
     locale: "hi_IN",
   },
@@ -52,11 +51,11 @@ export default function RootLayout({
                   Reform Politics, Reform India • मिशन 2029
                 </div>
                 <p className="mt-3 max-w-xl text-xs leading-relaxed text-slate-400">
-                  अस्वीकरण: नवयुग भारत अभियान वर्तमान में एक स्वतंत्र जन-सुधार एवं युवा जागरूकता अभियान (Pre-Registration Initiative) है। यह अभी भारत निर्वाचन आयोग (ECI) में औपचारिक रूप से पंजीकृत राजनीतिक दल नहीं है।
+                  नोट: नवयुग भारत अभियान अभी एक युवाओं का स्वतंत्र बदलाव अभियान (Pre-Registration Campaign) है। यह अभी चुनाव आयोग (ECI) में औपचारिक रूप से रजिस्टर्ड राजनीतिक पार्टी नहीं है।
                 </p>
               </div>
               <div className="md:col-span-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">मुख्य पृष्ठ</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">पेज लिंक</div>
                 <ul className="mt-3 space-y-2 text-sm">
                   <li>
                     <Link href="/" className="text-slate-300 transition hover:text-white">
@@ -65,33 +64,33 @@ export default function RootLayout({
                   </li>
                   <li>
                     <Link href="/manifesto" className="text-slate-300 transition hover:text-white">
-                      घोषणापत्र व नीतियां
+                      घोषणापत्र
                     </Link>
                   </li>
                   <li>
                     <Link href="/mission-2029" className="text-slate-300 transition hover:text-white">
-                      मिशन 2029 रोडमैप
+                      मिशन 2029
                     </Link>
                   </li>
                   <li>
                     <Link href="/join" className="text-slate-300 transition hover:text-white">
-                      अभियान से जुड़ें
+                      अभी जुड़ें
                     </Link>
                   </li>
                 </ul>
               </div>
               <div className="md:col-span-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">आधार सिद्धांत</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">हमारे नियम</div>
                 <ul className="mt-3 space-y-2 text-xs text-slate-400">
-                  <li>• अपराध-मुक्त एवं स्वच्छ नेतृत्व</li>
-                  <li>• 35 वर्ष से कम आयु के शिक्षित प्रतिनिधि</li>
-                  <li>• 100% निःशुल्क शिक्षा व स्वास्थ्य</li>
-                  <li>• पूर्ण वित्तीय पारदर्शिता</li>
+                  <li>• नो क्रिमिनल रिकॉर्ड, साफ छवि</li>
+                  <li>• 35 से कम उम्र के पढ़े-लिखे युवा</li>
+                  <li>• 100% फ्री वर्ल्ड-क्लास पढ़ाई व इलाज</li>
+                  <li>• हर रुपये का लाइव हिसाब</li>
                 </ul>
               </div>
             </div>
             <div className="mt-8 flex flex-col justify-between gap-2 border-t border-slate-800 pt-5 text-xs text-slate-500 sm:flex-row">
-              <span>© 2026 नवयुग भारत अभियान। सर्वाधिकार सुरक्षित।</span>
+              <span>© 2026 नवयुग भारत अभियान।</span>
               <span>Pre-Registration Civic Reform Campaign</span>
             </div>
           </div>

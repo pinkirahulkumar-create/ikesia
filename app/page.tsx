@@ -59,84 +59,84 @@ const HIGHLIGHTS = [
   {
     icon: ShieldIcon,
     accent: "bg-red-50 text-red-700",
-    title: "अपराध-मुक्त नेतृत्व",
-    desc: "गंभीर आपराधिक मामलों या दोषसिद्धि वाले व्यक्तियों को संगठन में पद या टिकट नहीं। हर उम्मीदवार का हलफनामा सार्वजनिक होगा।",
+    title: "नो क्रिमिनल रिकॉर्ड",
+    desc: "जिस पर गंभीर क्रिमिनल केस हो, उसे टिकट या पद नहीं मिलेगा। हर उम्मीदवार का पूरा रिकॉर्ड वेबसाइट पर सबके सामने होगा।",
   },
   {
     icon: AcademicIcon,
     accent: "bg-blue-50 text-blue-900",
-    title: "शिक्षित व युवा प्रतिनिधि",
-    desc: "35 वर्ष से कम आयु के योग्य, शिक्षित और राष्ट्र-निर्माण के प्रति समर्पित युवाओं का स्वतंत्र मंच।",
+    title: "35 से नीचे, पढ़े-लिखे युवा",
+    desc: "हर फील्ड के पढ़े-लिखे और काबिल युवा (उम्र 25–34), जो सच में देश के लिए काम करना चाहते हैं।",
   },
   {
     icon: ChartIcon,
     accent: "bg-emerald-50 text-emerald-700",
-    title: "शून्य भ्रष्टाचार व पारदर्शिता",
-    desc: "अभियान के प्रत्येक योगदान और निर्वाचित होने पर सार्वजनिक निधि के खर्च का खुला डिजिटल लेखा-जोखा।",
+    title: "0% भ्रष्टाचार, लाइव हिसाब",
+    desc: "चंदे और सरकारी फंड के हर रुपये का हिसाब वेबसाइट पर लाइव रहेगा — कोई छुपा हुआ पैसा नहीं।",
   },
   {
     icon: BookIcon,
     accent: "bg-orange-50 text-orange-700",
-    title: "निःशुल्क विश्व-स्तरीय शिक्षा",
-    desc: "निजी विद्यालयों को सरकारी नियंत्रण में लेकर हर बच्चे को समान, आधुनिक और 100% निःशुल्क शिक्षा।",
+    title: "100% फ्री वर्ल्ड-क्लास पढ़ाई",
+    desc: "प्राइवेट स्कूलों को सरकार टेकओवर करके खुद चलाएगी — हर बच्चे को बिना फीस, टॉप क्लास पढ़ाई मिलेगी।",
   },
   {
     icon: HeartPulseIcon,
     accent: "bg-sky-50 text-sky-800",
-    title: "निःशुल्क विश्व-स्तरीय स्वास्थ्य",
-    desc: "सार्वजनिक स्वास्थ्य प्रणाली का आधुनिकीकरण ताकि प्रत्येक नागरिक को हर रोग का निःशुल्क व गुणवत्तापूर्ण उपचार मिले।",
+    title: "100% फ्री वर्ल्ड-क्लास इलाज",
+    desc: "स्कूलों की तरह प्राइवेट अस्पतालों को भी सरकार टेकओवर करके चलाएगी — टेस्ट, दवाइयां, ऑपरेशन और इमरजेंसी इलाज सब फ्री।",
   },
   {
     icon: UsersIcon,
     accent: "bg-indigo-50 text-indigo-800",
-    title: "युवा व 33% महिला भागीदारी",
-    desc: "2026 के नए संवैधानिक ढांचे और 33% महिला आरक्षण के अनुरूप देशव्यापी समावेशी नेतृत्व।",
+    title: "33% महिला शक्ति व नई पीढ़ी",
+    desc: "2026 के 850-सीट ढांचे और 33% महिला आरक्षण के साथ युवाओं और महिलाओं को बराबर की लीडरशिप मिलेगी।",
   },
 ];
 
 const ROADMAP = [
   {
     step: "01",
-    title: "सक्षम युवाओं का संगठन",
-    desc: "हर लोकसभा क्षेत्र में 25 से 34 वर्ष के शिक्षित व स्वच्छ छवि वाले युवाओं की पहचान और संवाद।",
+    title: "सही युवाओं की टीम बनाना",
+    desc: "हर लोकसभा क्षेत्र से 25 से 34 साल के पढ़े-लिखे और साफ छवि वाले युवाओं को जोड़ना।",
   },
   {
     step: "02",
     title: "33% महिला नेतृत्व विंग",
-    desc: "राज्य एवं क्षेत्रीय स्तर पर महिला नेतृत्व को समान अवसर और निर्णय प्रक्रिया में भागीदारी।",
+    desc: "हर राज्य में महिलाओं को बराबर की जिम्मेदारी और फैसले लेने में हिस्सेदारी देना।",
   },
   {
     step: "03",
-    title: "औपचारिक ECI पंजीकरण",
-    desc: "संगठन तैयार होने पर चुनाव आयोग (ECI) के सभी नियमों व संवैधानिक शर्तों के साथ पंजीकरण।",
+    title: "ECI रजिस्ट्रेशन और खुला रिकॉर्ड",
+    desc: "टीम तैयार होते ही चुनाव आयोग (ECI) के नियमों के तहत औपचारिक रजिस्ट्रेशन कराना।",
   },
   {
     step: "04",
-    title: "मिशन 2029 दावेदारी",
-    desc: "आगामी आम चुनाव में पारदर्शी नीतियों और जनसेवा के स्पष्ट एजेंडे के साथ राष्ट्रीय उपस्थिति।",
+    title: "मिशन 2029 चुनाव",
+    desc: "पुरानी राजनीति से हटकर साफ नीतियों और काम के विज़न के साथ पूरे देश में दावेदारी पेश करना।",
   },
 ];
 
 const ROLES = [
   {
-    title: "संभावित लोकसभा उम्मीदवार",
-    meta: "आयु 25–34 वर्ष",
-    desc: "अपने संसदीय क्षेत्र के लिए स्वच्छ, शिक्षित और जन-केन्द्रित नेतृत्व प्रदान करने के इच्छुक युवा।",
+    title: "लोकसभा उम्मीदवार",
+    meta: "उम्र 25–34 साल",
+    desc: "अपने इलाके से साफ छवि और नई सोच के साथ आगे आने वाले पढ़े-लिखे युवा।",
   },
   {
-    title: "महिला नेतृत्व विंग",
+    title: "महिला लीडरशिप विंग",
     meta: "33% भागीदारी",
-    desc: "नीति निर्माण, शिक्षा, स्वास्थ्य और क्षेत्रीय नेतृत्व में सक्रिय भूमिका निभाने वाली महिलाएं।",
+    desc: "शिक्षा, स्वास्थ्य और स्थानीय मुद्दों पर लीड करने वाली महिलाएं।",
   },
   {
-    title: "क्षेत्रीय वॉलंटियर",
-    meta: "आयु 18+ वर्ष",
-    desc: "वार्ड, गांव और शहर स्तर पर जन-संपर्क व जागरूकता अभियान को आगे बढ़ाने वाले साथी।",
+    title: "ग्राउंड वॉलंटियर",
+    meta: "उम्र 18+ साल",
+    desc: "अपने शहर, कस्बे और गांव में लोगों तक सही बात पहुंचाने वाले साथी।",
   },
   {
-    title: "नीति व डिजिटल टीम",
-    meta: "शोध एवं तकनीक",
-    desc: "डेटा विश्लेषण, संचार, सोशल मीडिया और पारदर्शिता पोर्टल में योगदान देने वाले विशेषज्ञ।",
+    title: "डिजिटल व रिसर्च टीम",
+    meta: "डेटा और मीडिया",
+    desc: "सोशल मीडिया, पॉलिसी रिसर्च और लाइव फंड ट्रैकर संभालने वाले युवा।",
   },
 ];
 
@@ -150,24 +150,24 @@ export default function HomePage() {
             <span className="inline-block rounded-full border border-orange-400/40 bg-orange-500/15 px-3.5 py-1 text-[11px] font-bold tracking-widest text-orange-300 uppercase sm:text-xs">
               Reform Politics, Reform India
             </span>
-            <h1 className="mt-4 text-3xl font-extrabold leading-[1.2] sm:text-4xl md:text-5xl">
-              स्वच्छ राजनीति, शिक्षित नेतृत्व — <span className="text-orange-400">मिशन 2029</span>
+            <h1 className="mt-4 text-3xl font-extrabold leading-[1.22] sm:text-4xl md:text-5xl">
+              साफ राजनीति, पढ़े-लिखे युवा — <span className="text-orange-400">मिशन 2029</span>
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base md:text-lg">
-              नवयुग भारत अभियान एक स्वतंत्र जन-सुधार मंच है जो पारंपरिक राजनीति से हटकर <strong>अपराध-मुक्त</strong>, <strong>35 वर्ष से कम आयु के शिक्षित युवाओं</strong> को देश के नीति-निर्माण से जोड़ने और प्रत्येक नागरिक को <strong>100% निःशुल्क विश्व-स्तरीय शिक्षा व स्वास्थ्य</strong> उपलब्ध कराने के लिए प्रतिबद्ध है।
+              नवयुग भारत अभियान एक नया, स्वतंत्र मंच है — जहाँ कोई क्रिमिनल रिकॉर्ड वाला नहीं होगा, सभी उम्मीदवार <strong>35 साल से कम</strong> उम्र के और पढ़े-लिखे होंगे, और हर नागरिक को <strong>100% फ्री वर्ल्ड-क्लास पढ़ाई व इलाज</strong> मिलेगा।
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/join"
                 className="w-full rounded-xl bg-orange-600 px-6 py-3 text-center text-sm font-bold text-white shadow-md transition hover:bg-orange-700 sm:w-auto"
               >
-                अभियान से जुड़ें
+                अभी जुड़ें
               </Link>
               <Link
                 href="/manifesto"
                 className="w-full rounded-xl border border-slate-500 px-6 py-3 text-center text-sm font-bold text-white transition hover:border-white hover:bg-white/10 sm:w-auto"
               >
-                घोषणापत्र व नीतियां पढ़ें
+                पूरा प्लान पढ़ें
               </Link>
             </div>
           </div>
@@ -176,22 +176,22 @@ export default function HomePage() {
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5">
               <div className="text-2xl font-extrabold text-white sm:text-3xl">850</div>
               <div className="mt-1 text-xs font-bold text-slate-200 sm:text-sm">लोकसभा सीट सीमा</div>
-              <div className="mt-1 text-[11px] text-slate-400">132वां संशोधन विधेयक, 2026</div>
+              <div className="mt-1 text-[11px] text-slate-400">2026 का नया विधेयक</div>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5">
               <div className="text-2xl font-extrabold text-orange-400 sm:text-3xl">33%</div>
               <div className="mt-1 text-xs font-bold text-slate-200 sm:text-sm">महिला आरक्षण</div>
-              <div className="mt-1 text-[11px] text-slate-400">106वां संविधान संशोधन, 2023</div>
+              <div className="mt-1 text-[11px] text-slate-400">2023 का संविधान कानून</div>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5">
               <div className="text-2xl font-extrabold text-emerald-400 sm:text-3xl">&lt; 35</div>
-              <div className="mt-1 text-xs font-bold text-slate-200 sm:text-sm">युवा उम्मीदवार मानक</div>
-              <div className="mt-1 text-[11px] text-slate-400">अनुच्छेद 84(b): न्यूनतम 25 वर्ष</div>
+              <div className="mt-1 text-xs font-bold text-slate-200 sm:text-sm">युवा उम्मीदवार</div>
+              <div className="mt-1 text-[11px] text-slate-400">उम्र 25–34 साल (अनुच्छेद 84b)</div>
             </div>
             <div className="rounded-2xl border border-orange-500/40 bg-orange-600/20 p-4 backdrop-blur sm:p-5">
               <div className="text-2xl font-extrabold text-white sm:text-3xl">0%</div>
-              <div className="mt-1 text-xs font-bold text-orange-200 sm:text-sm">अपराध व भ्रष्टाचार</div>
-              <div className="mt-1 text-[11px] text-orange-100/80">अनिवार्य सार्वजनिक हलफनामा</div>
+              <div className="mt-1 text-xs font-bold text-orange-200 sm:text-sm">क्राइम व भ्रष्टाचार</div>
+              <div className="mt-1 text-[11px] text-orange-100/80">सबका रिकॉर्ड पब्लिक</div>
             </div>
           </div>
         </div>
@@ -204,25 +204,25 @@ export default function HomePage() {
             <div className="grid gap-6 md:grid-cols-12 md:items-center">
               <div className="md:col-span-8">
                 <div className="text-xs font-bold uppercase tracking-wider text-blue-900">
-                  तथ्यात्मक संदर्भ • ADR एवं नेशनल इलेक्शन वॉच (2024 रिपोर्ट)
+                  डेटा और तथ्य • ADR रिपोर्ट (2024 लोकसभा)
                 </div>
                 <h2 className="mt-1.5 text-xl font-extrabold text-slate-900 sm:text-2xl">
-                  राजनीतिक सुधार आज समय की आवश्यकता क्यों है?
+                  अब बदलाव ज़रूरी क्यों है?
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-                  2024 के लोकसभा चुनाव के बाद चुने गए 543 सांसदों के स्व-घोषित हलफनामों के अनुसार, लगभग{" "}
-                  <strong>46% (251 सांसदों)</strong> के विरुद्ध आपराधिक मामले दर्ज थे, जिनमें से{" "}
-                  <strong>31% (170 सांसदों)</strong> पर गंभीर आपराधिक मामले शामिल थे। स्वच्छ और योग्य जनप्रतिनिधित्व ही एक सशक्त लोकतंत्र की नींव है।
+                  2024 लोकसभा चुनाव में जीते 543 सांसदों में से लगभग{" "}
+                  <strong>46% (251 सांसदों)</strong> ने अपने ऊपर क्रिमिनल केस घोषित किए थे, और{" "}
+                  <strong>31% (170 सांसदों)</strong> पर गंभीर केस दर्ज थे। देश को आगे बढ़ाने के लिए साफ छवि और पढ़े-लिखे लोगों का आगे आना ज़रूरी है।
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-3 md:col-span-4">
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-center">
                   <div className="text-2xl font-extrabold text-blue-950 sm:text-3xl">46%</div>
-                  <div className="mt-1 text-[11px] font-semibold text-slate-600">सांसदों पर आपराधिक मामले</div>
+                  <div className="mt-1 text-[11px] font-semibold text-slate-600">क्रिमिनल केस वाले सांसद</div>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-center">
                   <div className="text-2xl font-extrabold text-red-700 sm:text-3xl">31%</div>
-                  <div className="mt-1 text-[11px] font-semibold text-slate-600">गंभीर आपराधिक आरोप</div>
+                  <div className="mt-1 text-[11px] font-semibold text-slate-600">गंभीर केस वाले सांसद</div>
                 </div>
               </div>
             </div>
@@ -235,58 +235,58 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">
-              वर्तमान व्यवस्था बनाम नवयुग विज़न
+              आज का सिस्टम बनाम हमारा प्लान
             </h2>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              बुनियादी सेवाओं से मुनाफाखोरी हटाकर जनता के संसाधनों को सीधे जनता के हित में लगाना हमारा मूल उद्देश्य है।
+              पढ़ाई और इलाज को कमाई का जरिया नहीं बनने देना है — जनता का पैसा सीधे जनता के काम आए।
             </p>
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-6">
               <span className="inline-block rounded-md bg-slate-200 px-3 py-1 text-xs font-bold text-slate-800">
-                वर्तमान व्यवस्था
+                आज का सिस्टम
               </span>
               <ul className="mt-4 space-y-3 text-sm text-slate-700">
                 <li className="flex gap-2.5">
                   <span className="font-bold text-red-600">—</span>
-                  <span>महंगी निजी शिक्षा एवं भारी शुल्क का आम परिवारों पर आर्थिक दबाव</span>
+                  <span>प्राइवेट स्कूलों की भारी फीस और एडमिशन का खर्च</span>
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-red-600">—</span>
-                  <span>निजी स्वास्थ्य सेवाओं के अत्यधिक खर्च से परिवारों की आर्थिक अस्थिरता</span>
+                  <span>प्राइवेट अस्पतालों के बड़े बिल से परिवार कर्ज में</span>
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-red-600">—</span>
-                  <span>लगभग 46% सांसदों पर घोषित आपराधिक मामले (ADR 2024)</span>
+                  <span>लगभग 46% सांसदों पर घोषित क्रिमिनल केस (ADR 2024)</span>
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-red-600">—</span>
-                  <span>राजनीतिक चंदे और सार्वजनिक निधि के खर्च में सीमित पारदर्शिता</span>
+                  <span>चंदे और सरकारी फंड का हिसाब आम लोगों से दूर</span>
                 </li>
               </ul>
             </div>
 
             <div className="rounded-2xl border-2 border-emerald-600 bg-white p-6 shadow-sm">
               <span className="inline-block rounded-md bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                नवयुग भारत विज़न
+                हमारा प्लान
               </span>
               <ul className="mt-4 space-y-3 text-sm font-medium text-slate-800">
                 <li className="flex gap-2.5">
                   <span className="font-bold text-emerald-700">✓</span>
-                  <span>निजी विद्यालयों का सरकारी अधिग्रहण — सभी बच्चों को 100% निःशुल्क विश्व-स्तरीय शिक्षा</span>
+                  <span>प्राइवेट स्कूलों का सरकारी टेकओवर — सबको टॉप क्लास पढ़ाई 100% फ्री</span>
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-emerald-700">✓</span>
-                  <span>मजबूत सार्वजनिक स्वास्थ्य नेटवर्क — प्रत्येक बीमारी का 100% निःशुल्क उपचार</span>
+                  <span>प्राइवेट अस्पतालों का सरकारी टेकओवर — हर बीमारी का इलाज 100% फ्री</span>
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-emerald-700">✓</span>
-                  <span>अपराध-मुक्त, शिक्षित एवं 35 वर्ष से कम आयु का स्वतंत्र युवा नेतृत्व</span>
+                  <span>नो क्रिमिनल रिकॉर्ड — 35 से कम उम्र के पढ़े-लिखे युवा</span>
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-emerald-700">✓</span>
-                  <span>अभियान निधि और सार्वजनिक खर्च का पूर्णतः खुला डिजिटल लेखा-जोखा</span>
+                  <span>चंदे और सरकारी फंड के हर रुपये का हिसाब वेबसाइट पर लाइव</span>
                 </li>
               </ul>
             </div>
@@ -300,17 +300,17 @@ export default function HomePage() {
           <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
             <div>
               <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">
-                छह प्रमुख सुधार स्तंभ
+                हमारे 6 बड़े वादे
               </h2>
               <p className="mt-1 text-sm text-slate-600">
-                स्वच्छ शासन और जन-कल्याण के लिए हमारी नीतिगत प्रतिबद्धताएं
+                सीधे और आसान शब्दों में हमारा पूरा एजेंडा
               </p>
             </div>
             <Link
               href="/manifesto"
               className="text-sm font-bold text-orange-600 transition hover:text-orange-700 hover:underline"
             >
-              विस्तृत घोषणापत्र एवं क्रियान्वयन मॉडल →
+              पूरा घोषणापत्र विस्तार से पढ़ें →
             </Link>
           </div>
 
@@ -339,13 +339,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center">
             <h2 className="text-2xl font-extrabold md:text-3xl">मिशन 2029 रोडमैप</h2>
-            <p className="mt-2 text-sm text-slate-300">चरणबद्ध एवं व्यवस्थित राष्ट्रीय संगठन निर्माण</p>
+            <p className="mt-2 text-sm text-slate-300">हम कदम-दर-कदम कैसे आगे बढ़ रहे हैं</p>
           </div>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ROADMAP.map((r) => (
               <div key={r.step} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <div className="text-xs font-extrabold tracking-widest text-orange-400">चरण {r.step}</div>
+                <div className="text-xs font-extrabold tracking-widest text-orange-400">STEP {r.step}</div>
                 <h3 className="mt-2 text-base font-bold">{r.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">{r.desc}</p>
               </div>
@@ -357,7 +357,7 @@ export default function HomePage() {
               href="/mission-2029"
               className="inline-block rounded-xl border border-white/30 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/10"
             >
-              अपने राज्य की स्थिति देखें →
+              अपने राज्य की सीटें देखें →
             </Link>
           </div>
         </div>
@@ -367,9 +367,9 @@ export default function HomePage() {
       <section className="bg-slate-50 py-14">
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center">
-            <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">भागीदारी के अवसर</h2>
+            <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">आप कैसे जुड़ सकते हैं?</h2>
             <p className="mt-2 text-sm text-slate-600">
-              देश के किसी भी वर्ग और क्षेत्र के योग्य नागरिक इस अभियान में अपना योगदान दे सकते हैं
+              अपनी उम्र, समय और हुनर के हिसाब से रोल चुनें
             </p>
           </div>
 
@@ -390,16 +390,16 @@ export default function HomePage() {
               Reform Politics, Reform India
             </div>
             <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-              सकारात्मक बदलाव का हिस्सा बनें
+              बदलाव का हिस्सा बनें
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm text-orange-50 sm:text-base">
-              अपनी योग्यता और क्षेत्र के अनुसार संभावित उम्मीदवार, महिला नेतृत्व या वॉलंटियर के रूप में अपना प्रारंभिक पंजीकरण दर्ज करें।
+              अगर आप साफ राजनीति चाहते हैं और देश के लिए काम करने को तैयार हैं, तो आज ही अपना नाम जोड़ें।
             </p>
             <Link
               href="/join"
               className="mt-6 inline-block rounded-xl bg-white px-7 py-3 text-sm font-extrabold text-orange-700 shadow transition hover:bg-orange-50"
             >
-              अभी पंजीकरण करें
+              अभी जुड़ें
             </Link>
           </div>
         </div>

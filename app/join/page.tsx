@@ -12,7 +12,7 @@ interface Supporter {
   role: string;
 }
 
-const CANDIDATE_ROLE = "संभावित लोकसभा उम्मीदवार (25–34 वर्ष)";
+const CANDIDATE_ROLE = "लोकसभा उम्मीदवार (25–34 साल)";
 const STORAGE_KEY = "nba_mission_2029_supporters";
 
 function JoinFormContent() {
@@ -36,7 +36,7 @@ function JoinFormContent() {
     const numericAge = Number(age);
     if (role === CANDIDATE_ROLE && (numericAge < 25 || numericAge >= 35)) {
       setError(
-        "संभावित लोकसभा उम्मीदवार (अंडर-35) के लिए आपकी आयु 25 से 34 वर्ष के बीच होनी चाहिए। अन्य आयु वर्ग के साथी वॉलंटियर अथवा डिजिटल टीम विकल्प चुनें।"
+        "अंडर-35 लोकसभा उम्मीदवार के लिए उम्र 25 से 34 साल के बीच होनी चाहिए। बाकी उम्र के साथी वॉलंटियर या डिजिटल टीम चुनें।"
       );
       return;
     }
@@ -66,7 +66,7 @@ function JoinFormContent() {
 
   const handleWhatsAppShare = () => {
     if (!latest) return;
-    const text = `मैं ${latest.fullName} (${latest.constituency}, ${latest.state}) नवयुग भारत अभियान — Reform Politics, Reform India (मिशन 2029) से जुड़ा/जुड़ी हूँ।`;
+    const text = `मैं ${latest.fullName} (${latest.constituency}, ${latest.state}) नवयुग भारत अभियान — Reform Politics, Reform India (मिशन 2029) से जुड़ चुका/चुकी हूँ।`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
@@ -75,48 +75,48 @@ function JoinFormContent() {
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-5">
           <span className="inline-block rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-700">
-            प्रारंभिक पंजीकरण
+            अभी जुड़ें
           </span>
           <h1 className="mt-3 text-3xl font-extrabold text-slate-900">मिशन 2029 से जुड़ें</h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            स्वच्छ छवि, शिक्षा और जनसेवा की भावना रखने वाले योग्य नागरिक अपनी भूमिका के अनुसार इस अभियान में प्रारंभिक पंजीकरण कर सकते हैं।
+            अगर आपकी छवि साफ है, आप पढ़े-लिखे हैं और सच में देश के लिए काम करना चाहते हैं — तो अपनी जानकारी भरकर शुरुआत करें।
           </p>
 
           <ul className="mt-5 space-y-2.5 text-sm font-medium text-slate-700">
             <li className="flex gap-2">
               <span className="font-bold text-emerald-700">✓</span>
-              <span>कोई गंभीर आपराधिक मामला न होने की स्व-घोषणा</span>
+              <span>कोई गंभीर क्रिमिनल केस न होने की घोषणा</span>
             </li>
             <li className="flex gap-2">
               <span className="font-bold text-emerald-700">✓</span>
-              <span>शैक्षणिक योग्यता व कार्य अनुभव का विवरण</span>
+              <span>पढ़ाई और अपने काम की जानकारी</span>
             </li>
             <li className="flex gap-2">
               <span className="font-bold text-emerald-700">✓</span>
-              <span>राज्य एवं लोकसभा क्षेत्र की जानकारी</span>
+              <span>अपना राज्य और लोकसभा क्षेत्र</span>
             </li>
           </ul>
 
           <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
-            <strong>सूचना:</strong> यह वर्तमान में एक प्रारंभिक अभियान (Pre-Registration Prototype) है। अभी सबमिट किया गया विवरण आपके ब्राउज़र में डिजिटल समर्थक कार्ड बनाने हेतु उपयोग होता है।
+            <strong>नोट:</strong> यह अभी प्री-रजिस्ट्रेशन प्रोटोटाइप है। फॉर्म सबमिट करने पर अभी आपका डिजिटल समर्थक कार्ड आपके ब्राउज़र में ही तैयार होता है।
           </div>
 
           <div className="mt-8 space-y-3">
-            <h2 className="text-base font-extrabold text-slate-900">अक्सर पूछे जाने वाले प्रश्न</h2>
+            <h2 className="text-base font-extrabold text-slate-900">जरूरी सवाल-जवाब</h2>
             <details className="rounded-xl border border-slate-200 bg-white p-4 text-sm" open>
               <summary className="cursor-pointer font-bold text-slate-900">
-                क्या यह संगठन ECI में पंजीकृत है?
+                क्या यह पार्टी ECI में रजिस्टर्ड है?
               </summary>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                वर्तमान में यह एक जन-सुधार अभियान (Pre-Registration Initiative) है। संगठन विस्तार के पश्चात भारत निर्वाचन आयोग के सभी नियमों के अनुसार औपचारिक पंजीकरण किया जाएगा।
+                अभी यह एक बदलाव अभियान (Pre-Registration Campaign) है। टीम जुड़ने के बाद चुनाव आयोग के नियमों के हिसाब से रजिस्ट्रेशन कराया जाएगा।
               </p>
             </details>
             <details className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
               <summary className="cursor-pointer font-bold text-slate-900">
-                लोकसभा उम्मीदवारी के लिए आयु मानदंड क्या है?
+                चुनाव लड़ने के लिए उम्र कितनी होनी चाहिए?
               </summary>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                भारतीय संविधान के अनुच्छेद 84(b) के तहत न्यूनतम आयु 25 वर्ष है। अभियान की आंतरिक नीति के अंतर्गत 25 से 34 वर्ष के युवाओं को उम्मीदवारी में प्राथमिकता दी जाएगी।
+                संविधान के मुताबिक कम से कम 25 साल उम्र होनी चाहिए। हमारी टीम में 25 से 34 साल के युवाओं को उम्मीदवारी दी जाएगी।
               </p>
             </details>
           </div>
@@ -138,7 +138,7 @@ function JoinFormContent() {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="अपना पूरा नाम दर्ज करें"
+                  placeholder="अपना पूरा नाम लिखें"
                   className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                 />
               </div>
@@ -146,7 +146,7 @@ function JoinFormContent() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="age" className="mb-1 block text-sm font-semibold text-slate-800">
-                    आयु (वर्ष) *
+                    उम्र (साल) *
                   </label>
                   <input
                     id="age"
@@ -162,7 +162,7 @@ function JoinFormContent() {
                 </div>
                 <div>
                   <label htmlFor="education" className="mb-1 block text-sm font-semibold text-slate-800">
-                    शैक्षणिक योग्यता *
+                    पढ़ाई *
                   </label>
                   <input
                     id="education"
@@ -170,7 +170,7 @@ function JoinFormContent() {
                     required
                     value={education}
                     onChange={(e) => setEducation(e.target.value)}
-                    placeholder="उदा. स्नातक / स्नातकोत्तर / अन्य"
+                    placeholder="उदा. ग्रेजुएट / पोस्ट ग्रेजुएट"
                     className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                   />
                 </div>
@@ -179,7 +179,7 @@ function JoinFormContent() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="stateName" className="mb-1 block text-sm font-semibold text-slate-800">
-                    राज्य / केंद्र शासित प्रदेश *
+                    राज्य *
                   </label>
                   <input
                     id="stateName"
@@ -201,7 +201,7 @@ function JoinFormContent() {
                     required
                     value={constituency}
                     onChange={(e) => setConstituency(e.target.value)}
-                    placeholder="अपना संसदीय क्षेत्र लिखें"
+                    placeholder="अपने इलाके का नाम लिखें"
                     className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                   />
                 </div>
@@ -209,7 +209,7 @@ function JoinFormContent() {
 
               <div>
                 <label htmlFor="role" className="mb-1 block text-sm font-semibold text-slate-800">
-                  आपकी भूमिका *
+                  आप किस रोल में जुड़ना चाहते हैं? *
                 </label>
                 <select
                   id="role"
@@ -218,16 +218,16 @@ function JoinFormContent() {
                   className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                 >
                   <option value={CANDIDATE_ROLE}>{CANDIDATE_ROLE}</option>
-                  <option value="महिला नेतृत्व विंग (33% भागीदारी)">महिला नेतृत्व विंग (33% भागीदारी)</option>
-                  <option value="क्षेत्रीय वॉलंटियर (18+ वर्ष)">क्षेत्रीय वॉलंटियर (18+ वर्ष)</option>
-                  <option value="नीति, शोध एवं डिजिटल टीम">नीति, शोध एवं डिजिटल टीम</option>
+                  <option value="महिला लीडरशिप विंग (33% भागीदारी)">महिला लीडरशिप विंग (33% भागीदारी)</option>
+                  <option value="ग्राउंड वॉलंटियर (18+ साल)">ग्राउंड वॉलंटियर (18+ साल)</option>
+                  <option value="डिजिटल व रिसर्च टीम">डिजिटल व रिसर्च टीम</option>
                 </select>
               </div>
 
               <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-slate-600">
                 <input type="checkbox" required className="mt-1 shrink-0" />
                 <span>
-                  मैं घोषणा करता/करती हूँ कि मेरे विरुद्ध कोई गंभीर आपराधिक मामला नहीं है और मैं पूर्ण पारदर्शिता व ईमानदारी के सिद्धांतों का पालन करूँगा/करूँगी।
+                  मैं साफ कहता/कहती हूँ कि मुझ पर कोई गंभीर क्रिमिनल केस नहीं है और मैं पूरी ईमानदारी से काम करूँगा/करूँगी।
                 </span>
               </label>
 
@@ -256,14 +256,14 @@ function JoinFormContent() {
                 {latest.constituency}, {latest.state}
               </p>
               <p className="mt-1 text-xs text-slate-300">
-                {latest.role} • {latest.education} • आयु {latest.age} वर्ष
+                {latest.role} • {latest.education} • उम्र {latest.age} साल
               </p>
               <button
                 type="button"
                 onClick={handleWhatsAppShare}
                 className="mt-5 rounded-lg bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700"
               >
-                WhatsApp पर साझा करें
+                WhatsApp पर शेयर करें
               </button>
             </div>
           )}
