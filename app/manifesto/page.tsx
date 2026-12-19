@@ -82,52 +82,47 @@ const POLICIES = [
 
 export default function ManifestoPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-      <div className="mx-auto max-w-3xl text-center">
-        <span className="inline-block rounded-full bg-blue-100 px-3.5 py-1 text-xs font-bold text-blue-900">
-          मिशन 2029 • घोषणापत्र
-        </span>
-        <h1 className="mt-3 text-3xl font-extrabold text-slate-900 md:text-4xl">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
+      <div className="border-b border-slate-900 pb-8">
+        <div className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
+          Reform Politics, Reform India • घोषणापत्र
+        </div>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
           हमारा पूरा प्लान कैसे काम करेगा?
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
           साफ शब्दों में हमारे 7 मुख्य नियम — जिन्हें हम ज़मीन पर उतारने के लिए प्रतिबद्ध हैं।
         </p>
       </div>
 
-      <div className="mt-10 space-y-6">
+      <div className="divide-y divide-slate-300">
         {POLICIES.map((policy) => (
-          <article
-            key={policy.num}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
-          >
-            <div className="flex flex-col gap-4 md:flex-row md:items-start">
-              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-sm font-extrabold text-orange-400">
-                {policy.num}
-              </div>
-              <div className="flex-1">
-                <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-                  {policy.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                  {policy.summary}
-                </p>
-                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700">
-                  {policy.points.map((pt) => (
-                    <li key={pt} className="flex gap-2.5">
-                      <span className="mt-0.5 font-bold text-emerald-700">✓</span>
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <article key={policy.num} className="grid gap-4 py-9 md:grid-cols-12 md:gap-8">
+            <div className="md:col-span-4">
+              <div className="font-mono text-3xl font-extrabold text-teal-600">{policy.num}</div>
+              <h2 className="mt-2 text-xl font-extrabold leading-snug text-slate-900">
+                {policy.title}
+              </h2>
+            </div>
+            <div className="md:col-span-8">
+              <p className="text-sm font-medium leading-relaxed text-slate-700 sm:text-base">
+                {policy.summary}
+              </p>
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
+                {policy.points.map((pt) => (
+                  <li key={pt} className="flex gap-2.5">
+                    <span className="mt-0.5 font-bold text-teal-600">✓</span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}
       </div>
 
-      <div className="mt-12 rounded-2xl bg-slate-900 p-7 text-center text-white sm:p-10">
-        <div className="text-xs font-bold uppercase tracking-widest text-orange-400">
+      <div className="mt-8 rounded-2xl bg-[#0b1120] p-8 text-center text-white sm:p-12">
+        <div className="text-xs font-bold uppercase tracking-[0.16em] text-teal-400">
           Reform Politics, Reform India
         </div>
         <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
@@ -138,7 +133,7 @@ export default function ManifestoPage() {
         </p>
         <Link
           href="/join"
-          className="mt-6 inline-block rounded-xl bg-orange-600 px-7 py-3 text-sm font-bold text-white transition hover:bg-orange-700"
+          className="mt-6 inline-block rounded-xl bg-teal-500 px-8 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-teal-400"
         >
           अभी जुड़ें
         </Link>

@@ -74,36 +74,38 @@ function JoinFormContent() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-5">
-          <span className="inline-block rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-700">
+          <div className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
             अभी जुड़ें
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold text-slate-900">मिशन 2029 से जुड़ें</h1>
+          </div>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            मिशन 2029 से जुड़ें
+          </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             अगर आपकी छवि साफ है, आप पढ़े-लिखे हैं और सच में देश के लिए काम करना चाहते हैं — तो अपनी जानकारी भरकर शुरुआत करें।
           </p>
 
-          <ul className="mt-5 space-y-2.5 text-sm font-medium text-slate-700">
+          <ul className="mt-6 space-y-2.5 text-sm font-medium text-slate-700">
             <li className="flex gap-2">
-              <span className="font-bold text-emerald-700">✓</span>
+              <span className="font-bold text-teal-600">✓</span>
               <span>कोई गंभीर क्रिमिनल केस न होने की घोषणा</span>
             </li>
             <li className="flex gap-2">
-              <span className="font-bold text-emerald-700">✓</span>
+              <span className="font-bold text-teal-600">✓</span>
               <span>पढ़ाई और अपने काम की जानकारी</span>
             </li>
             <li className="flex gap-2">
-              <span className="font-bold text-emerald-700">✓</span>
+              <span className="font-bold text-teal-600">✓</span>
               <span>अपना राज्य और लोकसभा क्षेत्र</span>
             </li>
           </ul>
 
-          <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
-            <strong>नोट:</strong> यह अभी प्री-रजिस्ट्रेशन प्रोटोटाइप है। फॉर्म सबमिट करने पर अभी आपका डिजिटल समर्थक कार्ड आपके ब्राउज़र में ही तैयार होता है।
+          <div className="mt-6 border-l-2 border-teal-600 bg-teal-50/70 p-4 text-xs leading-relaxed text-slate-700">
+            <strong className="text-teal-900">नोट:</strong> यह अभी प्री-रजिस्ट्रेशन प्रोटोटाइप है। फॉर्म सबमिट करने पर आपका डिजिटल समर्थक कार्ड आपके ब्राउज़र में ही तैयार होता है।
           </div>
 
           <div className="mt-8 space-y-3">
             <h2 className="text-base font-extrabold text-slate-900">जरूरी सवाल-जवाब</h2>
-            <details className="rounded-xl border border-slate-200 bg-white p-4 text-sm" open>
+            <details className="border-b border-slate-200 pb-3 text-sm" open>
               <summary className="cursor-pointer font-bold text-slate-900">
                 क्या यह पार्टी ECI में रजिस्टर्ड है?
               </summary>
@@ -111,7 +113,7 @@ function JoinFormContent() {
                 अभी यह एक बदलाव अभियान (Pre-Registration Campaign) है। टीम जुड़ने के बाद चुनाव आयोग के नियमों के हिसाब से रजिस्ट्रेशन कराया जाएगा।
               </p>
             </details>
-            <details className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
+            <details className="border-b border-slate-200 pb-3 text-sm">
               <summary className="cursor-pointer font-bold text-slate-900">
                 चुनाव लड़ने के लिए उम्र कितनी होनी चाहिए?
               </summary>
@@ -139,7 +141,7 @@ function JoinFormContent() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="अपना पूरा नाम लिखें"
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                 />
               </div>
 
@@ -157,7 +159,7 @@ function JoinFormContent() {
                     value={age}
                     onChange={(e) => setAge(e.target.value)}
                     placeholder="25"
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                   />
                 </div>
                 <div>
@@ -171,7 +173,7 @@ function JoinFormContent() {
                     value={education}
                     onChange={(e) => setEducation(e.target.value)}
                     placeholder="उदा. ग्रेजुएट / पोस्ट ग्रेजुएट"
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                   />
                 </div>
               </div>
@@ -188,7 +190,7 @@ function JoinFormContent() {
                     value={stateName}
                     onChange={(e) => setStateName(e.target.value)}
                     placeholder="उदा. उत्तर प्रदेश"
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                   />
                 </div>
                 <div>
@@ -202,7 +204,7 @@ function JoinFormContent() {
                     value={constituency}
                     onChange={(e) => setConstituency(e.target.value)}
                     placeholder="अपने इलाके का नाम लिखें"
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                   />
                 </div>
               </div>
@@ -215,7 +217,7 @@ function JoinFormContent() {
                   id="role"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                 >
                   <option value={CANDIDATE_ROLE}>{CANDIDATE_ROLE}</option>
                   <option value="महिला लीडरशिप विंग (33% भागीदारी)">महिला लीडरशिप विंग (33% भागीदारी)</option>
@@ -225,46 +227,62 @@ function JoinFormContent() {
               </div>
 
               <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-slate-600">
-                <input type="checkbox" required className="mt-1 shrink-0" />
+                <input type="checkbox" required className="mt-1 shrink-0 accent-teal-600" />
                 <span>
                   मैं साफ कहता/कहती हूँ कि मुझ पर कोई गंभीर क्रिमिनल केस नहीं है और मैं पूरी ईमानदारी से काम करूँगा/करूँगी।
                 </span>
               </label>
 
               {error && (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
                   {error}
                 </div>
               )}
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-orange-600 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+                className="w-full rounded-xl bg-teal-700 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800"
               >
                 डिजिटल समर्थक कार्ड बनाएं
               </button>
             </div>
           </form>
 
+          {/* Poster-style Supporter Card */}
           {latest && (
-            <div className="mt-6 rounded-2xl bg-gradient-to-br from-slate-900 to-blue-950 p-6 text-white shadow-md">
-              <div className="text-xs font-bold uppercase tracking-wider text-orange-400">
-                नवयुग भारत अभियान • डिजिटल समर्थक कार्ड
+            <div className="mt-6 overflow-hidden rounded-2xl bg-[#0b1120] text-white shadow-lg ring-1 ring-slate-800">
+              <div className="flex items-center justify-between bg-teal-600 px-6 py-2.5 text-[11px] font-extrabold tracking-[0.14em] text-slate-950 uppercase">
+                <span>नवयुग भारत अभियान</span>
+                <span>मिशन 2029</span>
               </div>
-              <h3 className="mt-2 text-2xl font-extrabold">{latest.fullName}</h3>
-              <p className="mt-1 text-sm text-slate-200">
-                {latest.constituency}, {latest.state}
-              </p>
-              <p className="mt-1 text-xs text-slate-300">
-                {latest.role} • {latest.education} • उम्र {latest.age} साल
-              </p>
-              <button
-                type="button"
-                onClick={handleWhatsAppShare}
-                className="mt-5 rounded-lg bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700"
-              >
-                WhatsApp पर शेयर करें
-              </button>
+              <div className="p-6">
+                <div className="text-[11px] font-bold uppercase tracking-widest text-teal-400">
+                  डिजिटल समर्थक कार्ड
+                </div>
+                <h3 className="mt-1.5 text-2xl font-extrabold tracking-tight">{latest.fullName}</h3>
+                <div className="mt-2 flex flex-wrap gap-2 text-xs text-slate-300">
+                  <span>{latest.constituency}, {latest.state}</span>
+                  <span>•</span>
+                  <span>उम्र {latest.age} साल</span>
+                  <span>•</span>
+                  <span>{latest.education}</span>
+                </div>
+                <div className="mt-4 inline-block rounded-md border border-teal-400/40 bg-teal-500/10 px-3 py-1 text-xs font-bold text-teal-300">
+                  {latest.role}
+                </div>
+                <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-slate-800 pt-4 sm:flex-row sm:items-center">
+                  <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                    Reform Politics, Reform India
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleWhatsAppShare}
+                    className="rounded-lg bg-teal-500 px-5 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-teal-400"
+                  >
+                    WhatsApp पर शेयर करें
+                  </button>
+                </div>
+              </div>
             </div>
           )}
         </div>

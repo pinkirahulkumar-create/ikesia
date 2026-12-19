@@ -15,49 +15,55 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#faf9f5]/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
+        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true">
-            <circle cx="20" cy="20" r="19" fill="#0f172a" stroke="#ea580c" strokeWidth="2" />
+            <rect x="1" y="1" width="38" height="38" rx="10" fill="#0f172a" />
             <path
-              d="M12 27 L20 11 L28 27 Z"
+              d="M11 27 L20 11 L29 27"
               fill="none"
               stroke="#ffffff"
-              strokeWidth="2.4"
+              strokeWidth="2.6"
+              strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="20" cy="21" r="2.5" fill="#16a34a" />
+            <circle cx="20" cy="24.5" r="3" fill="#14b8a6" />
           </svg>
           <div className="leading-tight">
-            <div className="text-sm font-extrabold text-slate-900 sm:text-base">नवयुग भारत अभियान</div>
-            <div className="text-[11px] font-bold text-orange-600 sm:text-xs">
+            <div className="text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
+              नवयुग भारत अभियान
+            </div>
+            <div className="text-[11px] font-bold tracking-wide text-teal-700 sm:text-xs">
               Reform Politics, Reform India
             </div>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
+        <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-600 md:flex">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href || pathname === `${item.href}/`;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`transition hover:text-orange-600 ${
-                  active ? "font-bold text-orange-600" : ""
+                className={`relative py-1 transition hover:text-slate-950 ${
+                  active ? "font-bold text-slate-950" : ""
                 }`}
               >
                 {item.label}
+                {active && (
+                  <span className="absolute right-0 -bottom-0.5 left-0 h-0.5 rounded-full bg-teal-600" />
+                )}
               </Link>
             );
           })}
           <Link
             href="/join"
-            className="rounded-lg bg-orange-600 px-4 py-2 text-white shadow-sm transition hover:bg-orange-700"
+            className="rounded-lg bg-teal-700 px-4 py-2 text-white shadow-sm transition hover:bg-teal-800"
           >
-            अभियान से जुड़ें
+            अभी जुड़ें
           </Link>
         </nav>
 
@@ -66,7 +72,7 @@ export default function Navbar() {
           <Link
             href="/join"
             onClick={() => setOpen(false)}
-            className="rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-bold text-white"
+            className="rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-bold text-white"
           >
             जुड़ें
           </Link>
@@ -75,7 +81,7 @@ export default function Navbar() {
             onClick={() => setOpen((prev) => !prev)}
             aria-label={open ? "मेनू बंद करें" : "मेनू खोलें"}
             aria-expanded={open}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-800"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-900"
           >
             {open ? (
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -102,7 +108,7 @@ export default function Navbar() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={`rounded-lg px-3 py-2.5 text-sm font-bold ${
-                    active ? "bg-orange-50 text-orange-700" : "text-slate-700 hover:bg-slate-50"
+                    active ? "bg-teal-50 text-teal-800" : "text-slate-700 hover:bg-slate-50"
                   }`}
                 >
                   {item.label}
@@ -112,9 +118,9 @@ export default function Navbar() {
             <Link
               href="/join"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-lg bg-orange-600 px-3 py-2.5 text-center text-sm font-bold text-white"
+              className="mt-2 rounded-lg bg-teal-700 px-3 py-2.5 text-center text-sm font-bold text-white"
             >
-              पंजीकरण एवं दावेदारी
+              अभी जुड़ें / दावेदारी करें
             </Link>
           </div>
         </nav>
