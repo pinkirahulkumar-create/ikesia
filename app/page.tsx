@@ -294,6 +294,39 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* One Nation, One Tax Spotlight */}
+      <section className="bg-slate-900 py-12 text-white sm:py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid gap-8 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-7">
+              <span className="inline-block rounded-full border border-orange-400/40 bg-orange-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-300">
+                आर्थिक सुधार • नया टैक्स मॉडल
+              </span>
+              <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">
+                One Nation, One Tax
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                कोई Income Tax नहीं, कोई GST नहीं, कोई VAT नहीं — उलझे हुए कई टैक्स खत्म करके सिर्फ <strong>एक सिंपल ट्रांजेक्शन टैक्स</strong>। साथ ही <strong>₹5,000 से ज्यादा का कैश लेन-देन बंद</strong>, ताकि ब्लैक मनी और भ्रष्टाचार पर सीधा कंट्रोल हो।
+              </p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 md:col-span-5">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+                <div className="text-sm font-extrabold text-orange-400">सिर्फ एक टैक्स</div>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                  Income Tax, GST और VAT की जगह एक साफ, आसान डिजिटल टैक्स सिस्टम।
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+                <div className="text-sm font-extrabold text-emerald-400">₹5,000 कैश लिमिट</div>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                  बड़े कैश लेन-देन पर रोक से पारदर्शिता बढ़ेगी और ब्लैक मनी रुकेगी।
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 6 Policy Highlights */}
       <section className="bg-white py-14">
         <div className="mx-auto max-w-6xl px-4">
